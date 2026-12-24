@@ -198,7 +198,7 @@ const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target
 document.querySelectorAll('.in,.track').forEach(e=>io.observe(e));
 
 // Startdatum der Entwicklung, nur diese eine Zeile anpassen (Jahr, Monat 0 bis 11, Tag).
-const DEV_START=new Date(2026,7,23);
+const DEV_START=new Date(2026,3,23);
 function sinceText(l){
   const n=new Date();
   let m=(n.getFullYear()-DEV_START.getFullYear())*12+(n.getMonth()-DEV_START.getMonth());
