@@ -29,6 +29,16 @@ const COLORS=[['gold','#E9C52A',['Gold','Gold']],['blau','#3FA9F5',['Blau','Blue
 const AURA=[['Aura mit Blitzen','Aura with lightning'],['Diese Aura ist komplett neu entstanden, mit eigenen Texturen: 15 Elemente, vom Leuchten am Körper bis zu den kleinen Blitzen. Sie ist ein Rüstungs-Shining.','This aura was made from scratch with its own textures: 15 elements, from the glow on the body to the small bolts of lightning. It is an armour shining.']];
 const SHINE=['Die Bilder kommen direkt aus der FoxStudio-Vorschau.','The images come straight from the FoxStudio preview.'];
 
+// Start im Video (Sekunden), Schritt, Erklärung
+const MAKE=[
+  [0,['Vorlage aussuchen','Pick a template'],['Ein Shining aus der Liste, das deiner Idee nahekommt.','A shining from the list that comes close to your idea.']],
+  [4.6,['„Neu aus Auswahl“ klicken','Click “Neu aus Auswahl”'],['Legt Kopien aller Dateien an und sucht eine freie Nummer. Das Original bleibt heil.','Means “new from selection”. Copies all files and finds a free number. The original stays as it is.']],
+  [7.8,['Effekt öffnen','Open the effect'],['Links siehst du, aus welchen Partikeln die Flamme besteht.','On the left you see the particles the flame is made of.']],
+  [10.8,['Farbe über die Zeit ändern','Change colour over time'],['Rot am Anfang hochziehen, am Ende auf null. Die Flamme ändert sich sofort mit.','Drag red up at the start and down to zero at the end. The flame changes right away.']],
+  [29.3,['Speichern','Save'],['Die Effekte und die shiningdata.py landen in deinem Arbeitsordner.','The effects and shiningdata.py go to your work folder.']],
+  [31.8,['Von allen Seiten anschauen','Look at it from all sides'],['Dein Shining steht jetzt in der Liste, der Char trägt es schon.','Your shining is in the list now and the char is already wearing it.']]
+];
+
 const CHARS=[['warrior_m',['Krieger','Warrior, m']],['warrior_w',['Kriegerin','Warrior, f']],['assassin_m',['Ninja, m','Ninja, m']],['assassin_w',['Ninja, w','Ninja, f']],['sura_m',['Sura, m','Sura, m']],['sura_w',['Sura, w','Sura, f']],['shaman_m',['Schamane','Shaman, m']],['shaman_w',['Schamanin','Shaman, f']],['wolfman_m',['Lykaner','Lycan']]];
 
 const AI=[

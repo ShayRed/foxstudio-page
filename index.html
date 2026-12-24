@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://shayred.github.io/foxstudio-page/assets/clips/flug.webp">
 <link rel="icon" href="assets/favicon.ico">
 <link rel="preload" as="image" href="assets/tag/15.webp">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
@@ -103,6 +103,14 @@
     <div class="pair" style="grid-template-columns:1fr">
       <div><div class="win"><video data-clip="shinings"></video></div><h3 data-en="The same thing in the tool">So sieht das im Tool aus</h3><p data-en="Click through the list and the char changes at once. For weapons you see the files for sword, two-handed, bow, fan and dagger.">Du klickst dich durch die Liste, der Char wechselt sofort mit. Bei Waffen siehst du die Dateien für Schwert, Zweihänder, Bogen, Fächer und Dolch.</p></div>
     </div>
+    <div id="eigenes">
+      <div class="two">
+        <h2 data-en="Your own shining in under 40 seconds.">Dein eigenes Shining in unter 40 Sekunden.</h2>
+        <p data-en="Recorded live and uncut. A blue flame becomes a new one that glows pink at the hilt and turns blue at the tip. Click a step to jump there.">Live aufgenommen, ohne Schnitt. Aus einer blauen Flamme wird eine neue, die am Griff pink glüht und zur Spitze hin blau wird. Klick auf einen Schritt, dann springt das Video dorthin.</p>
+      </div>
+      <div class="ai make"><ol id="makeSteps"></ol><div class="win"><video id="makeVideo" data-clip="eigenes"></video></div></div>
+      <p class="after" data-en="Here only the one-handed sword gets the new colour. Two-handed, bow, fan and dagger have their own files, you edit them the same way. You can also put in your own textures. In game you still need an item with the number of the shining, 33 in this case.">Im Video bekommt nur das Einhandschwert die neue Farbe. Zweihänder, Bogen, Fächer und Dolch haben eigene Dateien, die bearbeitest du genauso. Eigene Texturen kannst du auch eintragen. Fürs Spiel fehlt dann noch ein Item mit der Nummer des Shinings, hier die 33.</p>
+    </div>
   </section>
 
   <section id="chars">
@@ -155,7 +163,7 @@
 </footer>
 
 <dialog id="zoom" aria-label="Video"><video controls muted loop playsinline></video><div class="ctl"><button class="btn" type="button" id="zoomClose" data-en="Close">Schließen</button></div></dialog>
-<script src="texte.js"></script>
-<script src="app.js"></script>
+<script src="texte.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -109,6 +109,12 @@ all('#slots button').forEach(b=>b.addEventListener('click',()=>{const s=b.datase
 let layerNear=false;near($('#layer'),()=>{layerNear=true;wear()});
 new IntersectionObserver(l=>{const v=front?vb:va;if(!v.src||calm)return;l[0].isIntersecting?v.play().catch(()=>{}):v.pause()}).observe($('#layer'));
 
+// Eigenes Shining: Schritte laufen mit dem Video mit und springen per Klick.
+const makeVideo=$('#makeVideo');let made=0;
+MAKE.forEach(([at])=>{const li=el('li'),b=el('button');b.type='button';b.append(el('b'),el('span'));b.addEventListener('click',()=>{if(!makeVideo.src)makeVideo.src='assets/clips/eigenes.mp4';makeVideo.currentTime=at+.05;makeVideo.play().catch(()=>{})});li.append(b);$('#makeSteps').append(li)});
+function showMake(){all('#makeSteps button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===made);b.firstChild.textContent=`${i+1}. ${t(MAKE[i][1])}`;b.lastChild.textContent=t(MAKE[i][2])})}
+['timeupdate','seeked'].forEach(n=>makeVideo.addEventListener(n,()=>{const i=MAKE.findLastIndex(m=>m[0]<=makeVideo.currentTime);if(i>=0&&i!==made){made=i;showMake()}}));
+
 // Chars drehen: 24 Bilder je Char in einem Bogen, 6 nebeneinander.
 const doll=$('#doll');let who=0,turn=1,held=null,spin=!calm,dollSeen=false;
 function drawDoll(){const f=((Math.round(turn)%24)+24)%24;doll.style.backgroundPosition=`${f%6*20}% ${Math.floor(f/6)*100/3}%`;doll.setAttribute('aria-valuenow',f*15)}
@@ -165,7 +171,7 @@ function setLang(l){
   $('#play').textContent=playing?['Anhalten','Pause'][l]:['Abspielen','Play'][l];
   all('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===(l?'en':'de')));
   try{localStorage.setItem('fxlang',l?'en':'de')}catch(e){}
-  showSpot();showTool();showStep();showList();showSince();if(layerNear)wear();else $('#shineNote').textContent=t(SHINE);
+  showSpot();showTool();showMake();showStep();showList();showSince();if(layerNear)wear();else $('#shineNote').textContent=t(SHINE);
 }
 all('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang==='en'?1:0)));
 let start=0;try{if(localStorage.getItem('fxlang')==='en')start=1}catch(e){}
