@@ -4,225 +4,158 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FoxStudio</title>
-<meta name="description" data-de="FoxStudio ist ein Tool für Metin2: Char laden, Animation abspielen und Effekte direkt am Char bauen, statt im World Editor." data-en="FoxStudio is a tool for Metin2: load a char, play the animation and build effects right on the char instead of in the World Editor." content="FoxStudio ist ein Tool für Metin2: Char laden, Animation abspielen und Effekte direkt am Char bauen, statt im World Editor.">
+<meta name="description" content="FoxStudio ist ein Editor für Metin2: Maps bauen, Effekte und Shinings am Char bearbeiten, Skills auf der Zeitleiste anpassen. Mit Videos und Beispielen zum Ausprobieren.">
+<meta property="og:title" content="FoxStudio">
+<meta property="og:description" content="Ein Editor für Metin2: Maps, Effekte, Shinings und Skills in einem Fenster.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shayred.github.io/foxstudio-page/assets/clips/flug.webp">
 <link rel="icon" href="assets/favicon.ico">
-<style>
-@font-face{font-family:Inter;font-weight:400;src:url(assets/inter-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Inter;font-weight:600;src:url(assets/inter-latin-600-normal.woff2) format("woff2");font-display:swap}
-:root{--bg:#141517;--panel:#1F2023;--line:#34363B;--text:#E6E6E6;--muted:#A3A5AA;--acc:#E8833A;--dim:#4A3527;--pad:clamp(20px,5vw,72px)}
-*{margin:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px;color-scheme:dark}
-body{background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-img,video{display:block;width:100%;height:auto}
-a{color:inherit}
-a:focus-visible,.cast:focus-visible,.lang button:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-h1,h2{font-weight:600;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,64px);max-width:15ch}
-h2{font-size:clamp(27px,3.2vw,42px)}
-p{color:var(--muted);max-width:54ch}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:26px;height:52px;padding:0 var(--pad);font-size:14px}
-.bar a{text-decoration:none;color:var(--muted)}
-.bar a:hover{color:var(--text)}
-.bar .logo{display:flex;align-items:center;gap:9px;margin-right:auto;color:var(--text);font-weight:600}
-.logo img{width:20px}
-.lang{display:flex;align-items:center;gap:7px;font-variant:all-small-caps;letter-spacing:.04em}
-.lang button{background:none;border:0;padding:2px;color:var(--muted);font:inherit;cursor:pointer}
-.lang button[aria-pressed=true]{color:var(--acc)}
-.lang span{color:var(--line)}
-.ruler{position:relative;height:20px;margin:0 var(--pad);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 5%) bottom/100% 7px no-repeat}
-.head{position:absolute;inset:0 auto 0 0;width:2px;background:var(--acc)}
-.head::before{content:"";position:absolute;left:-5px;border:6px solid transparent;border-top-color:var(--acc)}
-.intro{padding:clamp(48px,8vw,104px) var(--pad) 44px;display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:end}
-.main{margin:0 var(--pad);border:1px solid var(--line);overflow:hidden}
-section{padding:clamp(76px,11vw,150px) var(--pad) 0}
-.two{display:grid;grid-template-columns:1.6fr 1fr;gap:14px clamp(28px,5vw,72px);align-items:start;margin-bottom:36px}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-figure{overflow:hidden;background:var(--panel);border:1px solid var(--line)}
-figure img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-figure:hover img{transform:scale(1.035)}
-figcaption{position:relative;padding:10px 14px;font-size:14px;color:var(--muted);background:var(--panel)}
-.cast{display:grid;grid-template-columns:repeat(9,1fr);border:1px solid var(--line);overflow-x:auto}
-.cast div{overflow:hidden}
-.cast img{opacity:.62;transition:opacity .3s,transform .6s cubic-bezier(.2,.7,.2,1)}
-.cast div:hover img{opacity:1;transform:scale(1.07)}
-.cast span{display:block;position:relative;background:var(--bg);padding:8px 10px;font-size:13px;color:var(--muted);white-space:nowrap}
-.cast div:hover span{color:var(--acc)}
-.track{display:grid;grid-template-columns:150px 1fr;font-size:15px;border-top:1px solid var(--line)}
-.track>*{padding:9px 0;border-bottom:1px solid var(--line)}
-.track b{font-weight:400;color:var(--muted)}
-.clip{display:block;width:26%;padding:5px 12px;background:var(--dim);transform-origin:left}
-.clip.now{background:none;box-shadow:inset 0 0 0 1px var(--acc)}
-.clip.next{background:var(--panel);color:var(--muted)}
-footer{margin-top:clamp(80px,11vw,150px);border-top:1px solid var(--line);padding:30px var(--pad) 44px;font-size:14px}
-footer p{max-width:78ch}
-.flinks{display:flex;gap:22px;margin-top:16px}
-.flinks a{color:var(--muted);text-decoration:none}
-.flinks a:hover{color:var(--text)}
-.bar .dc{color:var(--acc)}
-.since{font-size:15px;color:var(--muted);margin:0 0 26px}
-.since b{color:var(--acc);font-weight:400}
-.js .in{opacity:0;transform:translateY(18px)}
-.js .in.on{opacity:1;transform:none;transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .track .clip{transform:scaleX(0)}
-.js .track.on .clip{transform:none;transition:transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-@media(max-width:800px){
-.intro,.two,.shots{grid-template-columns:1fr}
-.bar{gap:16px}
-.bar a[href^="#"]:not(.logo){display:none}
-.main img{width:760px;max-width:none;margin-left:-190px}
-.cast{grid-template-columns:repeat(9,42vw)}
-.cast img{opacity:1}
-.track{grid-template-columns:112px 1fr}
-.clip{margin-left:0!important;width:auto}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .in,.js .track .clip{opacity:1;transform:none}}
-</style>
+<link rel="preload" as="image" href="assets/tag/15.webp">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
 <header>
   <nav class="bar">
     <a class="logo" href="#top"><img src="assets/glyph.svg" alt="">FoxStudio</a>
-    <a href="#effekte" data-de="Effekte" data-en="Effects">Effekte</a>
-    <a href="#animation" data-de="Animation" data-en="Animation">Animation</a>
-    <a href="#shinings" data-de="Shinings" data-en="Shinings">Shinings</a>
-    <a href="#mcp" data-de="MCP" data-en="MCP">MCP</a>
-    <a href="#stand" data-de="Stand" data-en="Status">Stand</a>
+    <a href="#welt" data-en="Maps">Maps</a>
+    <a href="#skills" data-en="Skills">Skills</a>
+    <a href="#shinings" data-en="Shinings">Shinings</a>
+    <a href="#ki" data-en="AI">KI</a>
+    <a href="#alles" data-en="All features">Alle Funktionen</a>
+    <a href="#stand" data-en="Status">Stand</a>
     <a class="dc" href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a>
-    <span class="lang" role="group" aria-label="Sprache / Language">
-      <button type="button" data-lang="de" aria-pressed="true">DE</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
-    </span>
+    <span class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
   </nav>
   <div class="ruler" aria-hidden="true"><div class="head" id="head"></div></div>
 </header>
 
+<noscript><p style="padding:20px">Für Videos und Beispiele braucht diese Seite JavaScript. / This page needs JavaScript for videos and examples.</p></noscript>
 <main id="top">
   <div class="intro">
-    <h1 data-de="Effekte am Char bauen, während die Animation läuft." data-en="Build effects on the char while the animation plays.">Effekte am Char bauen, während die Animation läuft.</h1>
-    <p data-de="Char laden, Waffe rein, Aura oder Feuer dranhängen und an den Werten drehen, bis es sitzt. Alles live am Char, der sich bewegt. Dafür entsteht FoxStudio." data-en="Load a char, drop in a weapon, attach an aura or flame and tweak the values until it fits. All live on the moving char. That is what FoxStudio is for.">Char laden, Waffe rein, Aura oder Feuer dranhängen und an den Werten drehen, bis es sitzt. Alles live am Char, der sich bewegt. Dafür entsteht FoxStudio.</p>
+    <h1 data-en="Maps, effects and shinings in one editor.">Maps, Effekte und Shinings in einem Editor.</h1>
+    <p data-en="FoxStudio is Shay's own tool for Metin2. You build maps, hang effects on chars and edit skills, and you see right away what it will look like. This page lets you try a good part of it.">FoxStudio ist Shays eigenes Tool für Metin2. Du baust Maps, hängst Effekte an Chars und bearbeitest Skills, und du siehst sofort, wie es aussieht. Einiges davon kannst du hier direkt ausprobieren.</p>
   </div>
-  <div class="main"><video src="assets/foxstudio.mp4" poster="assets/videoposter.jpg" width="1600" height="854" autoplay muted loop playsinline preload="metadata" aria-label="FoxStudio-Mitschnitt: ein blaues Shining-Feuer wird am Char aufgebaut"></video></div>
+  <div class="sky"><canvas id="sky" width="1280" height="720" role="img" aria-label="Brücke, Tor und Fluss auf einer Metin2-Map in FoxStudio"></canvas></div>
+  <div class="clock">
+    <output id="time" for="day">19:31</output>
+    <input id="day" type="range" min="0" max="19" step="0.01" value="15" aria-label="Tageszeit / Time of day">
+    <p data-en="Drag the clock. Sun, fog and sky follow.">Zieh an der Uhr. Sonne, Nebel und Himmel ziehen mit.</p>
+  </div>
 
-  <section id="effekte">
-    <div class="two in">
-      <h2 data-de="Wert ändern, der Effekt reagiert sofort." data-en="Change a value, the effect reacts at once.">Wert ändern, der Effekt reagiert sofort.</h2>
-      <p data-de="Partikel, Farben, Größe, Glanz und Schatten, alle .mse-Werte direkt am Char. Neue Effekte legst du an und schiebst, drehst und skalierst sie mit der Maus. Geschosse wie Pfeile fliegen auf einen Gegner 4 m vor dem Char, so wie der Client es im Spiel rendert." data-en="Particles, colours, size, glow and shadow, all the .mse values right on the char. You create new effects and move, rotate and scale them with the mouse. Projectiles like arrows fly at a target 4 m ahead of the char, just as the client renders it in game.">Partikel, Farben, Größe, Glanz und Schatten, alle .mse-Werte direkt am Char. Neue Effekte legst du an und schiebst, drehst und skalierst sie mit der Maus. Geschosse wie Pfeile fliegen auf einen Gegner 4 m vor dem Char, so wie der Client es im Spiel rendert.</p>
+  <section id="fenster">
+    <div class="two">
+      <h2 data-en="This is the window you work in.">Das ist das Fenster, in dem du arbeitest.</h2>
+      <p data-en="A recording from the tool, one lap around the village on metin2_map_c1. Click a dot and the text below tells you what it is. The recordings show the German interface, English is one click away.">Ein Mitschnitt aus dem Tool, einmal um das Dorf auf metin2_map_c1 herum. Klick auf einen Punkt, dann steht darunter, was dort ist.</p>
     </div>
-    <div class="shots in">
-      <figure><img src="assets/skill.jpg" alt=""><figcaption data-de="Skill mit Effekten" data-en="Skill with effects">Skill mit Effekten</figcaption></figure>
-      <figure><img src="assets/monster.jpg" alt=""><figcaption data-de="Mob mit eigenem Feuer" data-en="Mob with its own fire">Mob mit eigenem Feuer</figcaption></figure>
+    <div class="spots" id="spots"><div class="win"><video data-clip="flug"></video></div></div>
+    <div class="note" aria-live="polite"><h3 id="spotTitle"></h3><p id="spotText"></p></div>
+  </section>
+
+  <section id="welt">
+    <div class="two">
+      <h2 data-en="Pick a tool and watch it work.">Nimm ein Werkzeug und schau zu, was es macht.</h2>
+      <p data-en="These are the map tools. In FoxStudio they sit on the keys 1 to 8, and those keys work here too. Every step can be undone with Ctrl+Z.">Das sind die Werkzeuge für Maps. In FoxStudio liegen sie auf den Tasten 1 bis 8, und die gehen hier auch. Jeden Schritt nimmst du mit Strg+Z zurück.</p>
+    </div>
+    <div class="kit">
+      <div role="tablist" id="tabs" aria-label="Werkzeuge / Tools"></div>
+      <div role="tabpanel" id="panel">
+        <div class="win"><video id="toolVideo" data-clip="setzen"></video></div>
+        <div class="txt"><div><h3 id="toolTitle"></h3><p id="toolText"></p></div><ul id="toolList"></ul></div>
+      </div>
     </div>
   </section>
 
-  <section id="animation">
-    <div class="two in">
-      <h2 data-de="Der Hit kommt zu spät? Zieh ihn nach vorn." data-en="Hit lands too late? Drag it forward.">Der Hit kommt zu spät? Zieh ihn nach vorn.</h2>
-      <p data-de="Effekte, Hits und Ton liegen als Blöcke auf der Zeitleiste der .msm. Du gehst die Bewegung Bild für Bild durch und machst Änderungen rückgängig." data-en="Effects, hits and sound sit as blocks on the .msm timeline. Step through the motion frame by frame and undo changes.">Effekte, Hits und Ton liegen als Blöcke auf der Zeitleiste der .msm. Du gehst die Bewegung Bild für Bild durch und machst Änderungen rückgängig.</p>
+  <section id="skills" class="band">
+    <div class="two">
+      <h2 data-en="Drag through the skill, frame by frame.">Zieh den Skill durch, Bild für Bild.</h2>
+      <p data-en="Effects, projectiles, hits and sound sit on the timeline as blocks. If a hit lands too late, you drag it forward. Grab the timeline below and try the scrubbing yourself.">Effekte, Geschosse, Hits und Ton liegen als Blöcke auf der Zeitleiste. Kommt der Hit zu spät, ziehst du ihn nach vorn. Fass die Zeitleiste unten an und probier das Durchziehen selbst.</p>
     </div>
-    <figure class="in"><img src="assets/animation.jpg" width="1400" height="812" data-de-alt="Krieger mitten im Schlag, darunter die .msm-Zeitleiste mit Hits, Effekten und Ton" data-en-alt="Warrior mid swing, with the .msm timeline of hits, effects and sound below" alt="Krieger mitten im Schlag, darunter die .msm-Zeitleiste mit Hits, Effekten und Ton"></figure>
+    <div class="stage">
+      <canvas id="skill" width="980" height="560" role="img" aria-label="Krieger führt einen Schwert-Skill aus"></canvas>
+      <div class="tl" id="tl" role="slider" tabindex="0" aria-label="Zeitleiste / Timeline" aria-valuemin="0" aria-valuemax="1.4" aria-valuenow="0">
+        <span data-en="Motion">Bewegung</span><div class="lane"><i class="mov" style="left:0;right:0">geompung_4</i></div>
+        <span data-en="Effect">Effekt</span><div class="lane"><i style="left:2.4%;width:64%">geompung_4_sword</i></div>
+        <span data-en="Projectile">Geschoss</span><div class="lane"><i style="left:49.1%;width:26%" data-en="Projectile">Geschoss</i></div>
+        <div class="pin"><b id="pin"></b></div>
+      </div>
+      <div class="ctl"><button class="btn" type="button" id="play"></button><span class="mono" id="skillTime">0.000 / 1.400 s</span></div>
+    </div>
+    <div class="pair">
+      <div><div class="win"><video data-clip="animation"></video></div><h3 data-en="Move an event">Ereignis verschieben</h3><p data-en="Scrub through the motion, grab the block and put it where it belongs. Speed, loop and single frames are in the bar above.">Durch die Bewegung ziehen, Block greifen, an die richtige Stelle setzen. Tempo, Schleife und Einzelbilder findest du oben in der Leiste.</p></div>
+      <div><div class="win"><video data-clip="effekt"></video></div><h3 data-en="Tune an effect on the char">Effekt am Char einstellen</h3><p data-en="Particle count, size, colour, curves over time: change a value and the fire in his hand reacts while he keeps moving. You move, rotate and scale the emitter with the mouse.">Partikelzahl, Größe, Farbe, Kurven über die Zeit: Du drehst am Wert, und das Feuer in der Hand reagiert, während der Char weiterläuft. Verschieben, drehen und skalieren geht mit der Maus.</p></div>
+    </div>
   </section>
 
   <section id="shinings">
-    <div class="two in">
-      <h2 data-de="Shining ändern und direkt an Waffe und Rüstung sehen." data-en="Change a shining and see it on weapon and armour.">Shining ändern und direkt an Waffe und Rüstung sehen.</h2>
-      <p data-de="Vorhandene Shinings aufmachen, die Werte drehen oder ein neues anlegen, für Waffe, Rüstung und Spezial. Die Aura siehst du sofort am Char." data-en="Open existing shinings, tweak the values or create a new one, for weapon, armour and special. You see the aura on the char right away.">Vorhandene Shinings aufmachen, die Werte drehen oder ein neues anlegen, für Waffe, Rüstung und Spezial. Die Aura siehst du sofort am Char.</p>
+    <div class="glow">
+      <div class="layer" id="layer"><video muted loop playsinline></video><video muted loop playsinline></video></div>
+      <div>
+        <h2 data-en="Which shining should he wear?">Welches Shining soll er tragen?</h2>
+        <p style="margin-top:14px" data-en="Weapon and armour have their own slot, so you can check combinations before anyone wears them in game. FoxStudio opens existing shinings, saves your changes and enters new ones into the list.">Waffe und Rüstung haben je einen eigenen Platz. So prüfst du Kombinationen, bevor sie im Spiel jemand trägt. FoxStudio öffnet vorhandene Shinings, speichert deine Änderungen und trägt neue in die Liste ein.</p>
+        <div class="sw" id="slots">
+          <button class="btn" type="button" data-slot="w" aria-pressed="true" data-en="Weapon">Waffe</button>
+          <button class="btn" type="button" data-slot="a" aria-pressed="true" data-en="Armour">Rüstung</button>
+        </div>
+        <div class="sw" id="colors" style="margin-top:0"></div>
+        <p id="shineNote"></p>
+      </div>
     </div>
-    <figure class="in"><img src="assets/shinings.jpg" width="1400" height="812" data-de-alt="Krieger mit roter Aura am Schwert, unten die Shining-Liste für Waffe, Rüstung und Spezial" data-en-alt="Warrior with a red aura on the sword, the shining list for weapon, armour and special below" alt="Krieger mit roter Aura am Schwert, unten die Shining-Liste für Waffe, Rüstung und Spezial"></figure>
+    <div class="pair" style="grid-template-columns:1fr">
+      <div><div class="win"><video data-clip="shinings"></video></div><h3 data-en="The same thing in the tool">So sieht das im Tool aus</h3><p data-en="Click through the list and the char changes at once. For weapons you see the files for sword, two-handed, bow, fan and dagger.">Du klickst dich durch die Liste, der Char wechselt sofort mit. Bei Waffen siehst du die Dateien für Schwert, Zweihänder, Bogen, Fächer und Dolch.</p></div>
+    </div>
   </section>
 
-  <section id="client">
-    <div class="two in">
-      <h2 data-de="Fertig? Ein Klick, und der Effekt liegt im Client." data-en="Done? One click and the effect is in the client.">Fertig? Ein Klick, und der Effekt liegt im Client.</h2>
-      <p data-de="Über Datei, In Test Client übernehmen schiebt FoxStudio deine Änderungen in den pack-Ordner, legt vorher eine Sicherung an und überschreibt nichts ungefragt. Spiel starten, Effekt ist drin." data-en="Via File, Copy to Test Client, FoxStudio moves your changes into the pack folder, makes a backup first and overwrites nothing without asking. Start the game, the effect is there.">Über Datei, In Test Client übernehmen schiebt FoxStudio deine Änderungen in den pack-Ordner, legt vorher eine Sicherung an und überschreibt nichts ungefragt. Spiel starten, Effekt ist drin.</p>
+  <section id="chars">
+    <div class="two">
+      <h2 data-en="All nine chars. Grab one and turn it.">Alle neun Chars. Greif einen und dreh ihn.</h2>
+      <p data-en="Armour, hair and weapon are set right next to the preview. Monsters open the same way.">Rüstung, Frisur und Waffe stellst du direkt neben der Vorschau ein. Mobs öffnest du genauso.</p>
     </div>
-    <figure class="in"><img src="assets/testclient.jpg" width="1400" height="812" data-de-alt="Krieger mit brennendem Schwert in FoxStudio, bereit zum Übernehmen in den Client" data-en-alt="Warrior with a burning sword in FoxStudio, ready to copy into the client" alt="Krieger mit brennendem Schwert in FoxStudio, bereit zum Übernehmen in den Client"></figure>
+    <div class="turn"><div class="names" id="namesL"></div><div class="doll" id="doll" role="slider" tabindex="0" aria-label="Char drehen / Turn char" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0"></div><div class="names" id="namesR"></div></div>
   </section>
 
-  <section id="mcp">
-    <div class="two in">
-      <h2 data-de="FoxStudio bringt einen eigenen MCP-Server mit." data-en="FoxStudio comes with its own MCP server.">FoxStudio bringt einen eigenen MCP-Server mit.</h2>
-      <p data-de="Über den eingebauten MCP-Server lässt sich FoxStudio von außen steuern: Effekte per Befehl anlegen, ändern und speichern, nur in deinem Arbeitsordner und nichts ohne Bestätigung. Zum Beispiel ein blaues Feuer ans Schwert." data-en="Through the built-in MCP server, FoxStudio can be driven from the outside: create, change and save effects by command, only in your work folder and nothing without confirmation. For example a blue flame on the sword.">Über den eingebauten MCP-Server lässt sich FoxStudio von außen steuern: Effekte per Befehl anlegen, ändern und speichern, nur in deinem Arbeitsordner und nichts ohne Bestätigung. Zum Beispiel ein blaues Feuer ans Schwert.</p>
+  <section id="ki" class="band">
+    <div class="two">
+      <h2 data-en="Claude built this village in five steps.">Dieses Dorf hat Claude in fünf Schritten gebaut.</h2>
+      <p data-en="FoxStudio has its own MCP server with 40 tools. An AI can create maps, shape ground, place buildings and look at the result as an image. It works with the same commands as you do, so you can undo and change everything afterwards.">FoxStudio bringt einen eigenen MCP-Server mit 40 Werkzeugen mit. Eine KI kann damit Maps anlegen, Boden formen, Gebäude setzen und sich das Ergebnis als Bild ansehen. Sie benutzt dieselben Befehle wie du, also kannst du danach alles ändern und zurücknehmen.</p>
     </div>
-    <figure class="in"><img src="assets/befehl.jpg" width="1400" height="812" data-de-alt="Krieger mit flammendem Schwert in FoxStudio, über den MCP-Server gebaut" data-en-alt="Warrior with a flaming sword in FoxStudio, built through the MCP server" alt="Krieger mit flammendem Schwert in FoxStudio, über den MCP-Server gebaut"></figure>
+    <div class="ai"><ol id="aiSteps"></ol><figure id="aiPics"></figure></div>
   </section>
 
-  <section>
-    <div class="two in">
-      <h2 data-de="Alle neun Chars sind dabei." data-en="All nine chars are included.">Alle neun Chars sind dabei.</h2>
-      <p data-de="Rüstung, Frisur und Waffe stellst du direkt neben der Vorschau ein." data-en="Set armour, hairstyle and weapon right next to the preview.">Rüstung, Frisur und Waffe stellst du direkt neben der Vorschau ein.</p>
+  <section id="alles">
+    <div class="two">
+      <h2 data-en="Every feature, to look up.">Alle Funktionen zum Nachschlagen.</h2>
+      <p data-en="Type what you are after, for example water, regen or undo.">Tipp ein, was dich interessiert, zum Beispiel Wasser, regen.txt oder Undo.</p>
     </div>
-    <div class="cast in" tabindex="0" role="group" aria-label="Chars">
-      <div><img src="assets/figur1.jpg" alt=""><span data-de="Krieger" data-en="Warrior">Krieger</span></div>
-      <div><img src="assets/figur2.jpg" alt=""><span data-de="Kriegerin" data-en="Warrior, f">Kriegerin</span></div>
-      <div><img src="assets/figur3.jpg" alt=""><span data-de="Ninja, m" data-en="Ninja, m">Ninja, m</span></div>
-      <div><img src="assets/figur4.jpg" alt=""><span data-de="Ninja, w" data-en="Ninja, f">Ninja, w</span></div>
-      <div><img src="assets/figur5.jpg" alt=""><span data-de="Sura, m" data-en="Sura, m">Sura, m</span></div>
-      <div><img src="assets/figur6.jpg" alt=""><span data-de="Sura, w" data-en="Sura, f">Sura, w</span></div>
-      <div><img src="assets/figur7.jpg" alt=""><span data-de="Schamane" data-en="Shaman">Schamane</span></div>
-      <div><img src="assets/figur8.jpg" alt=""><span data-de="Schamanin" data-en="Shaman, f">Schamanin</span></div>
-      <div><img src="assets/figur9.jpg" alt=""><span data-de="Lykaner" data-en="Lycan">Lykaner</span></div>
-    </div>
+    <div class="find"><input id="q" type="search" autocomplete="off" aria-label="Funktion suchen / Search features"><div class="chips" id="chips"></div></div>
+    <div class="list" id="list"></div>
+    <p class="none" id="none" hidden data-en="Nothing found. Ask on Discord whether it is planned.">Dazu gibt es nichts. Frag im Discord, ob es geplant ist.</p>
   </section>
 
   <section id="stand">
-    <div class="two in">
-      <h2 data-de="So weit ist FoxStudio." data-en="This is how far FoxStudio is.">So weit ist FoxStudio.</h2>
-      <p data-de="Alle sechs Meilensteine stehen, Debug und Release laufen, die Tests sind grün. Einen Download gibt es noch nicht, er kommt, wenn alles im Spiel rund läuft." data-en="All six milestones are built, Debug and Release both run, the tests pass. There is no download yet, it will come once everything runs smoothly in game.">Alle sechs Meilensteine stehen, Debug und Release laufen, die Tests sind grün. Einen Download gibt es noch nicht, er kommt, wenn alles im Spiel rund läuft.</p>
+    <div class="two">
+      <h2 data-en="All twelve milestones are built.">Alle zwölf Meilensteine sind gebaut.</h2>
+      <p class="since" id="since"></p>
     </div>
-    <p class="since in" id="since"></p>
-    <div class="track" id="track">
-      <b data-de="Oberfläche" data-en="Interface">Oberfläche</b><div><span class="clip" data-de="fertig" data-en="done">fertig</span></div>
-      <b data-de="Chars" data-en="Chars">Chars</b><div><span class="clip" style="margin-left:14%;--d:.12s" data-de="fertig" data-en="done">fertig</span></div>
-      <b data-de="Animationen" data-en="Animations">Animationen</b><div><span class="clip" style="margin-left:28%;--d:.24s" data-de="fertig" data-en="done">fertig</span></div>
-      <b data-de="Effekte" data-en="Effects">Effekte</b><div><span class="clip" style="margin-left:42%;--d:.36s" data-de="fertig" data-en="done">fertig</span></div>
-      <b data-de="Shinings" data-en="Shinings">Shinings</b><div><span class="clip" style="margin-left:58%;--d:.48s" data-de="fertig" data-en="done">fertig</span></div>
-      <b data-de="MCP-Server" data-en="MCP server">MCP-Server</b><div><span class="clip" style="margin-left:74%;--d:.6s" data-de="fertig" data-en="done">fertig</span></div>
+    <div class="ms" id="ms"></div>
+    <div class="state">
+      <div><h3 data-en="Already checked">Schon geprüft</h3><ul id="done"></ul></div>
+      <div><h3 data-en="Still to come">Kommt noch</h3><ul id="open"></ul></div>
     </div>
+  </section>
+
+  <section id="fragen">
+    <div class="two" style="margin-bottom:28px"><h2 data-en="What people ask.">Was oft gefragt wird.</h2></div>
+    <div id="faq"></div>
   </section>
 </main>
 
 <footer>
-  <p data-de="FoxStudio ist ein Projekt von Shay. Es steht in keiner Verbindung zu Webzen oder Ymir. Metin2 ist eine Marke der jeweiligen Rechteinhaber." data-en="FoxStudio is a project by Shay. It is not affiliated with Webzen or Ymir. Metin2 is a trademark of its respective owners.">FoxStudio ist ein Projekt von Shay. Es steht in keiner Verbindung zu Webzen oder Ymir. Metin2 ist eine Marke der jeweiligen Rechteinhaber.</p>
-  <nav class="flinks">
-    <a href="https://shayhub.com/" target="_blank" rel="noopener">shayhub.com</a>
-    <a href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a>
-  </nav>
+  <p data-en="FoxStudio is a project by Shay. It is not affiliated with Webzen or Ymir. Metin2 is a trademark of its respective owners.">FoxStudio ist ein Projekt von Shay. Es steht in keiner Verbindung zu Webzen oder Ymir. Metin2 ist eine Marke der jeweiligen Rechteinhaber.</p>
+  <nav class="flinks"><a href="https://shayhub.com/" target="_blank" rel="noopener">shayhub.com</a><a href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a></nav>
 </footer>
 
-<script>
-const head=document.getElementById('head'),ruler=head.parentNode;
-const move=()=>{const m=document.documentElement.scrollHeight-innerHeight;head.style.transform=`translateX(${(m>0?Math.min(1,scrollY/m):0)*(ruler.clientWidth-2)}px)`};
-addEventListener('scroll',move,{passive:true});addEventListener('resize',move);addEventListener('load',move);move();
-const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.in,.track').forEach(e=>io.observe(e));
-
-// Startdatum der Entwicklung, nur diese eine Zeile anpassen (Jahr, Monat 0 bis 11, Tag).
-const DEV_START=new Date(2026,3,23);
-function sinceText(l){
-  const n=new Date();
-  let m=(n.getFullYear()-DEV_START.getFullYear())*12+(n.getMonth()-DEV_START.getMonth());
-  if(n.getDate()<DEV_START.getDate())m--;
-  if(m<1)m=1;
-  const my=DEV_START.toLocaleDateString(l==='de'?'de-DE':'en-GB',{month:'long',year:'numeric'});
-  return l==='de'
-    ? ['In Entwicklung seit '+my+', inzwischen ',m+' '+(m===1?'Monat':'Monate'),'.']
-    : ['In development since '+my+', now ',m+' '+(m===1?'month':'months'),'.'];
-}
-function setLang(l){
-  document.documentElement.lang=l;
-  document.querySelectorAll('[data-'+l+']').forEach(e=>e.textContent=e.getAttribute('data-'+l));
-  const s=document.getElementById('since');
-  if(s){const t=sinceText(l);s.textContent='';s.append(t[0]);const b=document.createElement('b');b.textContent=t[1];s.append(b,t[2])}
-  document.querySelectorAll('[data-'+l+'-alt]').forEach(e=>e.alt=e.getAttribute('data-'+l+'-alt'));
-  const d=document.querySelector('meta[name=description]');if(d)d.content=d.getAttribute('data-'+l);
-  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
-  try{localStorage.setItem('fxlang',l)}catch(e){}
-  move();
-}
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-let start='de';try{if(localStorage.getItem('fxlang')==='en')start='en'}catch(e){}
-setLang(start);
-</script>
+<dialog id="zoom" aria-label="Video"><video controls muted loop playsinline></video><div class="ctl"><button class="btn" type="button" id="zoomClose" data-en="Close">Schließen</button></div></dialog>
+<script src="texte.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
