@@ -156,12 +156,12 @@ const DEV_START=new Date(2026,3,23);
 function showSince(){
   const n=new Date();let m=(n.getFullYear()-DEV_START.getFullYear())*12+n.getMonth()-DEV_START.getMonth();if(n.getDate()<DEV_START.getDate())m--;m=Math.max(m,1);
   const my=DEV_START.toLocaleDateString(L?'en-GB':'de-DE',{month:'long',year:'numeric'}),b=el('b','',m+' '+(L?m===1?'month':'months':m===1?'Monat':'Monate'));
-  $('#since').replaceChildren(L?`In development since ${my}, now `:`In Entwicklung seit ${my}, inzwischen `,b,'.');
+  $('#since').replaceChildren(L?`I've been working on it since ${my}. That makes `:`Ich sitze seit ${my} daran, inzwischen sind das `,b,L?' so far.':'.');
 }
 
 // Sprache
 const fixed=all('[data-en]').map(e=>[e,[e.textContent,e.dataset.en]]);
-const DESC=[$('meta[name=description]').content,'FoxStudio is an editor for Metin2: build maps, edit effects and shinings on the char, adjust skills on the timeline. With videos and examples to try.'];
+const DESC=[$('meta[name=description]').content,'I\'m building FoxStudio, my own editor for Metin2: maps, effects, shinings and skills in one window. Here I show you what it can do, with videos and examples to try.'];
 function setLang(l){
   L=l;document.documentElement.lang=l?'en':'de';$('meta[name=description]').content=t(DESC);
   fixed.forEach(([e,p])=>e.textContent=t(p));
