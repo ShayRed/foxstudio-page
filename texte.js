@@ -108,10 +108,30 @@ const FEATURES=[
 ];
 
 const MS=[['Oberfläche','Interface'],['Chars','Chars'],['Animation','Animation'],['Effekte','Effects'],['Shinings','Shinings'],['MCP-Server','MCP server'],['Maps ansehen','View maps'],['Gelände','Terrain'],['Objekte','Objects'],['Attribute','Attributes'],['Neue Map','New map'],['Mobs, KI','Mobs, AI']];
-const DONE=[['Alle 121 Tests laufen durch, in Debug und Release','All 121 tests pass, in debug and release'],['Char mit Rüstung und Haaren mit dem Spiel verglichen','Char with armour and hair compared with the game'],['Ein Effekt an der Hand lief schon im Spiel','An effect on the hand already ran in game']];
-const OPEN=[['Eine geänderte und eine neue Map im Spiel testen','Test a changed map and a new map in game'],['Eigene Shinings und geänderte Skills im Spiel testen','Test own shinings and changed skills in game'],['Kollisionsdaten (.mdatr) und Gildengebiete','Collision data (.mdatr) and guild areas']];
+const ZERO=[
+  [0,['Leeren Effekt anlegen','Create an empty effect'],['Datei > Neuer Effekt, Name rein, fertig. Er hängt am Körper des Chars.','File > New effect, type a name, done. It hangs on the body of the char.']],
+  [7.5,['Siegel auf den Boden legen','Put the seal on the ground'],['Textur eintragen, flach hinlegen, groß ziehen und langsam drehen lassen.','Enter the texture, lay it flat, make it big and let it turn slowly.']],
+  [24.2,['Flammen im Kreis','Flames in a circle'],['Neue Partikel, die nur am Rand starten. Eine Kurve blendet sie weich ein und aus.','New particles that only start at the edge. A curve fades them in and out.']],
+  [46.9,['Zweite Flamme dazu','Add a second flame'],['Duplizieren, andere Textur, etwas langsamer. Schon wirkt das Feuer dichter.','Duplicate, another texture, a bit slower. The fire looks thicker right away.']],
+  [54.4,['Funken','Sparks'],['Noch mal duplizieren, winzig klein machen und nach oben schicken.','Duplicate again, make them tiny and send them up.']],
+  [65.7,['Als Shining eintragen','Add it as a shining'],['Ein Klick auf „Neu aus offenem Effekt“, dann speichern. Die Nummer sucht FoxStudio.','One click on “Neu aus offenem Effekt” (new from open effect), then save. FoxStudio finds the number.']],
+  [68.5,['Einmal rundherum','Once around'],['Jetzt in normalem Tempo.','Now at normal speed.']]
+];
+const DONE=[
+  ['Maps von der leeren Fläche bis zum fertigen Dorf bauen, mit Mobs, Wasser und Licht','Build maps from an empty field to a finished village, with mobs, water and light'],
+  ['Skills und Bewegungen Bild für Bild bearbeiten','Edit skills and motions frame by frame'],
+  ['Effekte und Shinings bauen, auch ganz ohne Vorlage','Build effects and shinings, even without a template'],
+  ['Jeden Schritt zurücknehmen und nach einem Absturz weitermachen','Undo every step and carry on after a crash'],
+  ['Eine KI mitbauen lassen, wenn du das willst','Let an AI help you build, if you want that']
+];
+const OPEN=[
+  ['Kollision an Gebäuden bearbeiten (.mdatr)','Edit collision on buildings (.mdatr)'],
+  ['Gildengebiete auf der Map einzeichnen','Draw guild areas on the map'],
+  ['Portale direkt auf der Map anzeigen','Show portals right on the map'],
+  ['Was ihr euch im Discord wünscht und was gut reinpasst','What you ask for on Discord, if it fits']
+];
 const FAQ=[
-  [['Kann ich FoxStudio herunterladen?','Can I download FoxStudio?'],['Nein, einen Download gibt es noch nicht. Erst müssen Maps, Shinings und Skills im Spiel sauber laufen. Neuigkeiten stehen im Discord.','No, there is no download yet. First, maps, shinings and skills have to run cleanly in game. News is on Discord.']],
+  [['Kann ich FoxStudio herunterladen?','Can I download FoxStudio?'],['Nein. FoxStudio ist Shays eigenes Tool und steht nicht zum Verkauf. Auf dieser Seite und im Discord kannst du zuschauen, wie es wächst.','No. FoxStudio is Shay\'s own tool and is not for sale. On this page and on Discord you can watch it grow.']],
   [['Ist das wirklich alles in FoxStudio aufgenommen?','Was all of this really recorded in FoxStudio?'],['Ja. Die Videos sind Mitschnitte aus dem laufenden Programm, der Mauszeiger ist nachgezeichnet. Die Bilder von Chars, Shinings und dem Dorf hat FoxStudio selbst gerendert.','Yes. The videos are recordings of the running program with the mouse pointer drawn in. The images of chars, shinings and the village were rendered by FoxStudio itself.']],
   [['Was ist anders als beim World Editor?','What is different from the World Editor?'],['Neu sind zum Beispiel Erosion, das Wege-Werkzeug, Mobs als Modelle, die Prüfung mit Reparatur, die Tageszeit, Kopieren zwischen Maps, die Sicherung nach einem Absturz und Undo für jeden Schritt. Effekte, Skills und Shinings sind im selben Programm.','New are for example erosion, the path tool, mobs as models, the map check with repairs, time of day, copying between maps, recovery after a crash and undo for every step. Effects, skills and shinings live in the same program.']],
   [['Muss ich dafür mit KI arbeiten?','Do I have to use AI?'],['Nein. Alles geht mit Maus und Tastatur. Der MCP-Server ist ein Zusatz für Leute, die sich Arbeit abnehmen lassen wollen.','No. Everything works with mouse and keyboard. The MCP server is an extra for people who want to hand off some work.']],

@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://shayred.github.io/foxstudio-page/assets/clips/flug.webp">
 <link rel="icon" href="assets/favicon.ico">
 <link rel="preload" as="image" href="assets/tag/15.webp">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header>
@@ -111,6 +111,15 @@
       <div class="ai make"><ol id="makeSteps"></ol><div class="win"><video id="makeVideo" data-clip="eigenes"></video></div></div>
       <p class="after" data-en="Here only the one-handed sword gets the new colour. Two-handed, bow, fan and dagger have their own files, you edit them the same way. You can also put in your own textures. In game you still need an item with the number of the shining, 33 in this case.">Im Video bekommt nur das Einhandschwert die neue Farbe. Zweihänder, Bogen, Fächer und Dolch haben eigene Dateien, die bearbeitest du genauso. Eigene Texturen kannst du auch eintragen. Fürs Spiel fehlt dann noch ein Item mit der Nummer des Shinings, hier die 33.</p>
     </div>
+    <div id="vonnull">
+      <div class="two">
+        <h2 data-en="And now one from scratch.">Und jetzt eins komplett von null.</h2>
+        <p data-en="No template, just an empty effect and four textures of our own. At the end the warrior stands on a fox seal with blue flames around him. The build runs at double speed, it really took a bit over two minutes.">Ohne Vorlage, nur ein leerer Effekt und vier eigene Texturen. Am Ende steht der Krieger auf einem Fuchs-Siegel, um ihn herum blaue Flammen. Der Bau läuft in doppeltem Tempo, in echt waren es gut zwei Minuten.</p>
+      </div>
+      <figure class="tex"><img src="assets/shining/texturen.webp" width="1600" height="400" loading="lazy" alt="Fuchs-Siegel, zwei Flammen und ein Funke / Fox seal, two flames and a spark"><figcaption data-en="All it takes: a seal, two flames and a spark. Four PNG files, prepared beforehand and placed next to the effect.">Mehr Material braucht es nicht: ein Siegel, zwei Flammen, ein Funke. Vier PNG-Dateien, vorher gemacht und neben den Effekt gelegt.</figcaption></figure>
+      <div class="ai make"><ol id="zeroSteps"></ol><div class="win"><video id="zeroVideo" data-clip="vonnull"></video></div></div>
+      <p class="after" data-en="The shining hangs on the body and not on a certain armour, so it fits whatever the char is wearing. If you want it in red, swap the textures and keep the rest.">Das Shining hängt am Körper und nicht an einer bestimmten Rüstung. Der Char kann also anziehen, was er will. Hättest du es lieber in Rot, tauschst du die Texturen und lässt den Rest, wie er ist.</p>
+    </div>
   </section>
 
   <section id="chars">
@@ -146,8 +155,8 @@
     </div>
     <div class="ms" id="ms"></div>
     <div class="state">
-      <div><h3 data-en="Already checked">Schon geprüft</h3><ul id="done"></ul></div>
-      <div><h3 data-en="Still to come">Kommt noch</h3><ul id="open"></ul></div>
+      <div><h3 data-en="You can already do this">Das geht schon</h3><ul id="done"></ul></div>
+      <div><h3 data-en="Coming next">Das kommt noch dazu</h3><ul id="open"></ul></div>
     </div>
   </section>
 
@@ -163,7 +172,7 @@
 </footer>
 
 <dialog id="zoom" aria-label="Video"><video controls muted loop playsinline></video><div class="ctl"><button class="btn" type="button" id="zoomClose" data-en="Close">Schließen</button></div></dialog>
-<script src="texte.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="texte.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

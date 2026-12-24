@@ -109,11 +109,15 @@ all('#slots button').forEach(b=>b.addEventListener('click',()=>{const s=b.datase
 let layerNear=false;near($('#layer'),()=>{layerNear=true;wear()});
 new IntersectionObserver(l=>{const v=front?vb:va;if(!v.src||calm)return;l[0].isIntersecting?v.play().catch(()=>{}):v.pause()}).observe($('#layer'));
 
-// Eigenes Shining: Schritte laufen mit dem Video mit und springen per Klick.
-const makeVideo=$('#makeVideo');let made=0;
-MAKE.forEach(([at])=>{const li=el('li'),b=el('button');b.type='button';b.append(el('b'),el('span'));b.addEventListener('click',()=>{if(!makeVideo.src)makeVideo.src='assets/clips/eigenes.mp4';makeVideo.currentTime=at+.05;makeVideo.play().catch(()=>{})});li.append(b);$('#makeSteps').append(li)});
-function showMake(){all('#makeSteps button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===made);b.firstChild.textContent=`${i+1}. ${t(MAKE[i][1])}`;b.lastChild.textContent=t(MAKE[i][2])})}
-['timeupdate','seeked'].forEach(n=>makeVideo.addEventListener(n,()=>{const i=MAKE.findLastIndex(m=>m[0]<=makeVideo.currentTime);if(i>=0&&i!==made){made=i;showMake()}}));
+// Shining bauen: Schritte laufen mit dem Video mit und springen per Klick.
+function follow(name,steps){
+  const v=$(`#${name}Video`),ol=$(`#${name}Steps`);let now=0;
+  const show=()=>[...ol.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-pressed',i===now);b.firstChild.textContent=`${i+1}. ${t(steps[i][1])}`;b.lastChild.textContent=t(steps[i][2])});
+  steps.forEach(([at])=>{const li=el('li'),b=el('button');b.type='button';b.append(el('b'),el('span'));b.addEventListener('click',()=>{if(!v.src)v.src=`assets/clips/${v.dataset.clip}.mp4`;v.currentTime=at+.05;v.play().catch(()=>{})});li.append(b);ol.append(li)});
+  ['timeupdate','seeked'].forEach(n=>v.addEventListener(n,()=>{const i=steps.findLastIndex(m=>m[0]<=v.currentTime);if(i>=0&&i!==now){now=i;show()}}));
+  return show;
+}
+const showMake=follow('make',MAKE),showZero=follow('zero',ZERO);
 
 // Chars drehen: 24 Bilder je Char in einem Bogen, 6 nebeneinander.
 const doll=$('#doll');let who=0,turn=1,held=null,spin=!calm,dollSeen=false;
@@ -152,7 +156,7 @@ const DEV_START=new Date(2026,3,23);
 function showSince(){
   const n=new Date();let m=(n.getFullYear()-DEV_START.getFullYear())*12+n.getMonth()-DEV_START.getMonth();if(n.getDate()<DEV_START.getDate())m--;m=Math.max(m,1);
   const my=DEV_START.toLocaleDateString(L?'en-GB':'de-DE',{month:'long',year:'numeric'}),b=el('b','',m+' '+(L?m===1?'month':'months':m===1?'Monat':'Monate'));
-  $('#since').replaceChildren(L?`In development since ${my}, now `:`In Entwicklung seit ${my}, inzwischen `,b,L?'. The rest is testing in game.':'. Was jetzt kommt, ist Testen im Spiel.');
+  $('#since').replaceChildren(L?`In development since ${my}, now `:`In Entwicklung seit ${my}, inzwischen `,b,'.');
 }
 
 // Sprache
@@ -171,7 +175,7 @@ function setLang(l){
   $('#play').textContent=playing?['Anhalten','Pause'][l]:['Abspielen','Play'][l];
   all('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===(l?'en':'de')));
   try{localStorage.setItem('fxlang',l?'en':'de')}catch(e){}
-  showSpot();showTool();showMake();showStep();showList();showSince();if(layerNear)wear();else $('#shineNote').textContent=t(SHINE);
+  showSpot();showTool();showMake();showZero();showStep();showList();showSince();if(layerNear)wear();else $('#shineNote').textContent=t(SHINE);
 }
 all('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang==='en'?1:0)));
 let start=0;try{if(localStorage.getItem('fxlang')==='en')start=1}catch(e){}
