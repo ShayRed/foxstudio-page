@@ -4,175 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FoxStudio</title>
-<meta name="description" content="Ich baue FoxStudio, meinen eigenen Editor für Metin2: Maps, Effekte, Shinings und Skills in einem Fenster. Hier zeige ich dir, was er kann, mit Videos und Beispielen zum Ausprobieren.">
+<meta name="description" content="FoxStudio ist mein eigener Editor für Metin2: Maps, Skills, Effekte und Shinings in einem Programm. Mit vielen Videos und Beispielen zum Ausprobieren.">
+<meta name="theme-color" content="#141517">
 <meta property="og:title" content="FoxStudio">
-<meta property="og:description" content="Mein eigener Editor für Metin2: Maps, Effekte, Shinings und Skills in einem Fenster.">
+<meta property="og:description" content="FoxStudio ist mein eigener Editor für Metin2: Maps, Skills, Effekte und Shinings in einem Programm. Mit vielen Videos und Beispielen zum Ausprobieren.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://shayred.github.io/foxstudio-page/assets/clips/flug.webp">
+<meta property="og:url" content="https://shayred.github.io/foxstudio-page/">
+<meta property="og:image" content="https://shayred.github.io/foxstudio-page/assets/bau/7.webp">
+<link rel="canonical" href="https://shayred.github.io/foxstudio-page/">
+<link rel="alternate" hreflang="de" href="https://shayred.github.io/foxstudio-page/">
+<link rel="alternate" hreflang="en" href="https://shayred.github.io/foxstudio-page/en/">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="preload" as="image" href="assets/tag/15.webp">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="preload" as="font" type="font/woff2" href="assets/inter-latin-600-normal.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0e35dfaf">
+<script>document.documentElement.className='js'</script>
 </head>
-<body>
+<body data-page="home" data-play="Abspielen" data-pause="Anhalten">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 <header>
-  <nav class="bar">
-    <a class="logo" href="#top"><img src="assets/glyph.svg" alt="">FoxStudio</a>
-    <a href="#welt" data-en="Maps">Maps</a>
-    <a href="#skills" data-en="Skills">Skills</a>
-    <a href="#shinings" data-en="Shinings">Shinings</a>
-    <a href="#ki" data-en="AI">KI</a>
-    <a href="#alles" data-en="All features">Alle Funktionen</a>
-    <a href="#stand" data-en="Status">Stand</a>
-    <a class="dc" href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a>
-    <span class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
-  </nav>
-  <div class="ruler" aria-hidden="true"><div class="head" id="head"></div></div>
+  <a class="logo" href="index.html"><img src="assets/glyph.svg" alt="" width="26" height="26">FoxStudio</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Hauptmenü"><a href="maps.html">Map-Editor</a><a href="skills.html">Chars &amp; Skills</a><a href="shinings.html">Shinings</a><a href="galerie.html">Galerie</a><a href="funktionen.html">Funktionen</a><a href="stand.html">Stand</a><a href="fragen.html">Fragen</a></nav>
+    <div class="side"><a class="dc" href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a><span class="lang" aria-label="Sprache"><b>DE</b><a href="en/index.html" hreflang="en" lang="en">EN</a></span></div>
+  </div>
 </header>
-
-<noscript><p style="padding:20px">Für Videos und Beispiele braucht diese Seite JavaScript. / This page needs JavaScript for videos and examples.</p></noscript>
-<main id="top">
+<main id="inhalt">
+<section class="build" id="build" data-video="assets/bau/hero.mp4">
+  <div class="pics" role="img" aria-label="Eine Bergbau-Map entsteht in sieben Schritten in FoxStudio"><img src="assets/bau/1.webp" alt="" width="1920" height="1080" fetchpriority=high><img src="assets/bau/2.webp" alt="" width="1920" height="1080"><img src="assets/bau/3.webp" alt="" width="1920" height="1080"><img src="assets/bau/4.webp" alt="" width="1920" height="1080"><img src="assets/bau/5.webp" alt="" width="1920" height="1080"><img src="assets/bau/6.webp" alt="" width="1920" height="1080"><img src="assets/bau/7.webp" alt="" width="1920" height="1080" fetchpriority=high><video muted loop playsinline preload="none"></video><i class="wipe"></i></div>
   <div class="intro">
-    <h1 data-en="Maps, effects and shinings in one editor.">Maps, Effekte und Shinings in einem Editor.</h1>
-    <p data-en="I've been building FoxStudio since April, my own editor. Build maps, put effects on your char, tweak skills, all in one window, and you see right away how it looks. Go ahead and play around with it here.">Ich baue seit April an FoxStudio, meinem eigenen Editor. Maps bauen, Effekte an den Char hängen, Skills anpassen, alles in einem Fenster, und man sieht sofort, wie es aussieht. Probier hier ruhig ein bisschen rum.</p>
+    <h1>Mein eigener Editor für Metin2.</h1>
+    <p>Maps, Skills, Effekte und Shinings baue ich damit in einem einzigen Programm. FoxStudio ist noch in der Entwicklung, deshalb gibt es erstmal keinen Download. Was schon alles geht, zeige ich dir hier.</p>
+    <div class="acts"><a class="btn main" href="maps.html">Map-Editor ansehen</a><a class="btn" href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a></div>
   </div>
-  <div class="sky"><canvas id="sky" width="1280" height="720" role="img" aria-label="Brücke, Tor und Fluss auf einer Metin2-Map in FoxStudio"></canvas></div>
-  <div class="clock">
-    <output id="time" for="day">19:31</output>
-    <input id="day" type="range" min="0" max="19" step="0.01" value="15" aria-label="Tageszeit / Time of day">
-    <p data-en="Drag the clock. Sun, fog and sky follow.">Zieh an der Uhr. Sonne, Nebel und Himmel ziehen mit.</p>
+  <div class="track">
+    <div class="names" aria-hidden="true"><span>Leere Fläche</span><span>Gelände</span><span>Texturen</span><span>Wasser</span><span>Objekte</span><span>Licht</span><span>Bäume und Effekte</span></div>
+    <input type="range" id="buildRange" min="0" max="6" step="0.01" value="6" aria-label="Bauschritte der Map">
   </div>
-
-  <section id="fenster">
-    <div class="two">
-      <h2 data-en="This is the window I build everything in.">In diesem Fenster baue ich alles.</h2>
-      <p data-en="Here I fly one lap around the village on metin2_map_c1. Click a dot and I'll tell you below what it is. My recordings show the German interface, English is one click away.">Hier fliege ich einmal um das Dorf auf metin2_map_c1. Klick auf einen Punkt, dann erkläre ich dir darunter, was dort ist.</p>
-    </div>
-    <div class="spots" id="spots"><div class="win"><video data-clip="flug"></video></div></div>
-    <div class="note" aria-live="polite"><h3 id="spotTitle"></h3><p id="spotText"></p></div>
-  </section>
-
-  <section id="welt">
-    <div class="two">
-      <h2 data-en="Pick a tool and I'll show you what it does.">Such dir ein Werkzeug aus, ich zeig dir, was es macht.</h2>
-      <p data-en="This is what I build my maps with. The tools sit on the keys 1 to 8, and those keys work here too. If I don't like something I press Ctrl+Z, and that works for every step.">Damit baue ich meine Maps. Die Werkzeuge liegen auf den Tasten 1 bis 8, und die gehen hier auch. Wenn mir etwas nicht gefällt, drücke ich Strg+Z, das klappt bei jedem Schritt.</p>
-    </div>
-    <div class="kit">
-      <div role="tablist" id="tabs" aria-label="Werkzeuge / Tools"></div>
-      <div role="tabpanel" id="panel">
-        <div class="win"><video id="toolVideo" data-clip="setzen"></video></div>
-        <div class="txt"><div><h3 id="toolTitle"></h3><p id="toolText"></p></div><ul id="toolList"></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="band">
-    <div class="two">
-      <h2 data-en="Drag through the skill, frame by frame.">Zieh den Skill durch, Bild für Bild.</h2>
-      <p data-en="In my editor, effects, projectiles, hits and sound sit on the timeline as blocks. If a hit lands too late, I just drag it forward. Grab the timeline below and try it yourself.">Effekte, Geschosse, Hits und Ton liegen bei mir als Blöcke auf der Zeitleiste. Kommt ein Hit zu spät, ziehe ich ihn einfach nach vorn. Fass die Zeitleiste unten an und probier es selbst.</p>
-    </div>
-    <div class="stage">
-      <canvas id="skill" width="980" height="560" role="img" aria-label="Krieger führt einen Schwert-Skill aus"></canvas>
-      <div class="tl" id="tl" role="slider" tabindex="0" aria-label="Zeitleiste / Timeline" aria-valuemin="0" aria-valuemax="1.4" aria-valuenow="0">
-        <span data-en="Motion">Bewegung</span><div class="lane"><i class="mov" style="left:0;right:0">geompung_4</i></div>
-        <span data-en="Effect">Effekt</span><div class="lane"><i style="left:2.4%;width:64%">geompung_4_sword</i></div>
-        <span data-en="Projectile">Geschoss</span><div class="lane"><i style="left:49.1%;width:26%" data-en="Projectile">Geschoss</i></div>
-        <div class="pin"><b id="pin"></b></div>
-      </div>
-      <div class="ctl"><button class="btn" type="button" id="play"></button><span class="mono" id="skillTime">0.000 / 1.400 s</span></div>
-    </div>
-    <div class="pair">
-      <div><div class="win"><video data-clip="animation"></video></div><h3 data-en="Move an event">Ereignis verschieben</h3><p data-en="I scrub through the motion, grab the block and put it where it belongs. Speed, loop and single frames are in the bar above.">Ich ziehe durch die Bewegung, greife den Block und setze ihn an die richtige Stelle. Tempo, Schleife und Einzelbilder habe ich oben in die Leiste gepackt.</p></div>
-      <div><div class="win"><video data-clip="effekt"></video></div><h3 data-en="Tune an effect on the char">Effekt am Char einstellen</h3><p data-en="Particle count, size, colour, curves over time: I change a value and the fire in his hand reacts while he keeps moving. I move, rotate and scale the emitter with the mouse.">Partikelzahl, Größe, Farbe, Kurven über die Zeit: Ich drehe am Wert, und das Feuer in der Hand reagiert, während der Char weiterläuft. Verschieben, drehen und skalieren mache ich mit der Maus.</p></div>
-    </div>
-  </section>
-
-  <section id="shinings">
-    <div class="glow">
-      <div class="layer" id="layer"><video muted loop playsinline></video><video muted loop playsinline></video></div>
-      <div>
-        <h2 data-en="Which shining should he wear?">Welches Shining soll er tragen?</h2>
-        <p style="margin-top:14px" data-en="In my editor weapon and armour each have their own slot, so I can see right away which shinings look good together. I can open and rebuild existing ones, and FoxStudio adds new ones to the list for me.">Waffe und Rüstung haben bei mir je einen eigenen Platz. So sehe ich gleich, welche Shinings zusammen gut aussehen. Vorhandene kann ich öffnen und umbauen, neue trägt FoxStudio für mich in die Liste ein.</p>
-        <div class="sw" id="slots">
-          <button class="btn" type="button" data-slot="w" aria-pressed="true" data-en="Weapon">Waffe</button>
-          <button class="btn" type="button" data-slot="a" aria-pressed="true" data-en="Armour">Rüstung</button>
-        </div>
-        <div class="sw" id="colors" style="margin-top:0"></div>
-        <p id="shineNote"></p>
-      </div>
-    </div>
-    <div class="pair" style="grid-template-columns:1fr">
-      <div><div class="win"><video data-clip="shinings"></video></div><h3 data-en="This is what it looks like in my tool">So sieht das bei mir im Tool aus</h3><p data-en="I click through the list and the char changes at once. For weapons I see the files for sword, two-handed, bow, fan and dagger.">Ich klicke mich durch die Liste, und der Char wechselt sofort mit. Bei Waffen sehe ich die Dateien für Schwert, Zweihänder, Bogen, Fächer und Dolch.</p></div>
-    </div>
-    <div id="eigenes">
-      <div class="two">
-        <h2 data-en="A shining of my own in under 40 seconds.">Ein eigenes Shining in unter 40 Sekunden.</h2>
-        <p data-en="Recorded live and uncut. I take a blue flame and turn it into a new one that glows pink at the hilt and blue at the tip. Click a step to jump there.">Live aufgenommen, ohne Schnitt. Ich nehme eine blaue Flamme und mache eine neue daraus, die am Griff pink glüht und zur Spitze hin blau wird. Klick auf einen Schritt, dann springt das Video dorthin.</p>
-      </div>
-      <div class="ai make"><ol id="makeSteps"></ol><div class="win"><video id="makeVideo" data-clip="eigenes"></video></div></div>
-      <p class="after" data-en="In the video I only give the one-handed sword the new colour. Two-handed, bow, fan and dagger have their own files, I edit those the same way. My own textures work too, I'll show you that in the next video. For the game I then need an item with the number of the shining, 33 in this case.">Im Video gebe ich nur dem Einhandschwert die neue Farbe. Zweihänder, Bogen, Fächer und Dolch haben eigene Dateien, die bearbeite ich genauso. Eigene Texturen gehen auch, das zeige ich dir gleich im nächsten Video. Fürs Spiel brauche ich dann noch ein Item mit der Nummer des Shinings, hier die 33.</p>
-    </div>
-    <div id="vonnull">
-      <div class="two">
-        <h2 data-en="And now I build one from scratch.">Und jetzt baue ich eins komplett von null.</h2>
-        <p data-en="No template. I start with an empty effect and four textures of my own, and at the end the warrior stands on a fox seal with blue flames around him. I show the build at double speed, it really took a bit over two minutes.">Ohne Vorlage. Ich fange mit einem leeren Effekt und vier eigenen Texturen an, und am Ende steht der Krieger auf einem Fuchs-Siegel, um ihn herum blaue Flammen. Den Bau zeige ich in doppeltem Tempo, in echt waren es gut zwei Minuten.</p>
-      </div>
-      <figure class="tex"><img src="assets/shining/texturen.webp" width="1600" height="400" loading="lazy" alt="Fuchs-Siegel, zwei Flammen und ein Funke / Fox seal, two flames and a spark"><figcaption data-en="That's all I need: a seal, two flames and a spark. The four PNG files were ready beforehand and sit next to the effect.">Mehr brauche ich dafür nicht: ein Siegel, zwei Flammen, ein Funke. Die vier PNG-Dateien waren vorher schon fertig und liegen neben dem Effekt.</figcaption></figure>
-      <div class="ai make"><ol id="zeroSteps"></ol><div class="win"><video id="zeroVideo" data-clip="vonnull"></video></div></div>
-      <p class="after" data-en="I put the shining on the body and not on a certain armour, so the char can wear whatever he likes. If I wanted it in red, I'd just swap the textures and keep the rest.">Ich habe das Shining an den Körper gehängt und nicht an eine bestimmte Rüstung. Der Char kann also anziehen, was er will. Hätte ich es lieber in Rot, tausche ich nur die Texturen und lasse den Rest, wie er ist.</p>
-    </div>
-  </section>
-
-  <section id="chars">
-    <div class="two">
-      <h2 data-en="All nine chars. Grab one and turn it.">Alle neun Chars. Greif einen und dreh ihn.</h2>
-      <p data-en="I set armour, hair and weapon right next to the preview. Mobs open the same way.">Rüstung, Frisur und Waffe stelle ich direkt neben der Vorschau ein. Mobs öffne ich genauso.</p>
-    </div>
-    <div class="turn"><div class="names" id="namesL"></div><div class="doll" id="doll" role="slider" tabindex="0" aria-label="Char drehen / Turn char" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0"></div><div class="names" id="namesR"></div></div>
-  </section>
-
-  <section id="ki" class="band">
-    <div class="two">
-      <h2 data-en="I let Claude build this village.">Dieses Dorf habe ich von Claude bauen lassen.</h2>
-      <p data-en="FoxStudio has its own MCP server with 40 tools. With it an AI can create maps, shape ground, place buildings and look at the result as an image. It uses the same commands as I do, so I can change and undo everything afterwards.">In FoxStudio steckt ein eigener MCP-Server mit 40 Werkzeugen. Damit kann eine KI Maps anlegen, Boden formen, Gebäude setzen und sich das Ergebnis als Bild ansehen. Sie benutzt dieselben Befehle wie ich, also kann ich danach alles ändern und zurücknehmen.</p>
-    </div>
-    <div class="ai"><ol id="aiSteps"></ol><figure id="aiPics"></figure></div>
-  </section>
-
-  <section id="alles">
-    <div class="two">
-      <h2 data-en="Everything I've put in so far.">Alles, was ich bisher eingebaut habe.</h2>
-      <p data-en="Type what you are after, for example water, regen or undo.">Tipp ein, was dich interessiert, zum Beispiel Wasser, regen.txt oder Undo.</p>
-    </div>
-    <div class="find"><input id="q" type="search" autocomplete="off" aria-label="Funktion suchen / Search features"><div class="chips" id="chips"></div></div>
-    <div class="list" id="list"></div>
-    <p class="none" id="none" hidden data-en="I don't have anything for that yet. Ask me on Discord whether it's planned.">Dazu habe ich noch nichts. Frag mich im Discord, ob es geplant ist.</p>
-  </section>
-
-  <section id="stand">
-    <div class="two">
-      <h2 data-en="All twelve of my milestones are built.">Meine zwölf Meilensteine sind alle gebaut.</h2>
-      <p class="since" id="since"></p>
-    </div>
-    <div class="ms" id="ms"></div>
-    <div class="state">
-      <div><h3 data-en="What already works">Das geht schon</h3><ul id="done"></ul></div>
-      <div><h3 data-en="What I still want to add">Das will ich noch einbauen</h3><ul id="open"></ul></div>
-    </div>
-  </section>
-
-  <section id="fragen">
-    <div class="two" style="margin-bottom:28px"><h2 data-en="What you might want to ask me.">Was ihr mich fragen könntet.</h2></div>
-    <div id="faq"></div>
-  </section>
+</section>
+<section>
+  <div class="two "><h2>Vier Bereiche, ein Fenster.</h2><p>Oben in der Leiste wechsle ich zwischen Studio und Welt. Was ich offen habe, bleibt dabei offen. Schau dir an, wie das in echt aussieht.</p></div>
+  <div class="tabs modes" id="modes" data-tabs><div class="tablist" role="tablist" aria-label="Bereiche"><button type="button" role="tab" id="modes-t0" aria-controls="modes-p0" aria-selected="true" tabindex="0">Welt</button><button type="button" role="tab" id="modes-t1" aria-controls="modes-p1" aria-selected="false" tabindex="-1">Skills</button><button type="button" role="tab" id="modes-t2" aria-controls="modes-p2" aria-selected="false" tabindex="-1">Effekte</button><button type="button" role="tab" id="modes-t3" aria-controls="modes-p3" aria-selected="false" tabindex="-1">Shinings</button></div><div class="panels"><div role="tabpanel" id="modes-p0" aria-labelledby="modes-t0"><div class="win"><video data-src="assets/clips/flug.mp4" poster="assets/clips/flug.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Ganze Maps bauen"></video><button class="big" type="button" data-zoom="assets/clips/flug.mp4">Groß ansehen</button></div><div class="cap"><h3>Ganze Maps bauen</h3><p>Ich fliege frei über die Map, forme den Boden, male Texturen, setze Gebäude und Mobs. Was ich ändere, sehe ich sofort.</p><a class="more" href="maps.html">Mehr dazu</a></div></div><div role="tabpanel" id="modes-p1" aria-labelledby="modes-t1" data-off><div class="win"><video data-src="assets/clips/animation.mp4" poster="assets/clips/animation.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Hits, Ton und Effekte verschieben"></video><button class="big" type="button" data-zoom="assets/clips/animation.mp4">Groß ansehen</button></div><div class="cap"><h3>Hits, Ton und Effekte verschieben</h3><p>Jede Bewegung liegt auf einer Zeitleiste. Kommt ein Hit zu spät, ziehe ich ihn nach vorn.</p><a class="more" href="skills.html">Mehr dazu</a></div></div><div role="tabpanel" id="modes-p2" aria-labelledby="modes-t2" data-off><div class="win"><video data-src="assets/clips/effekt.mp4" poster="assets/clips/effekt.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Feuer direkt am Char einstellen"></video><button class="big" type="button" data-zoom="assets/clips/effekt.mp4">Groß ansehen</button></div><div class="cap"><h3>Feuer direkt am Char einstellen</h3><p>Der Effekt hängt schon an der Hand, während ich an Größe, Farbe und Kurven drehe.</p><a class="more" href="skills.html">Mehr dazu</a></div></div><div role="tabpanel" id="modes-p3" aria-labelledby="modes-t3" data-off><div class="win"><video data-src="assets/clips/shinings.mp4" poster="assets/clips/shinings.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Shinings anprobieren und selbst bauen"></video><button class="big" type="button" data-zoom="assets/clips/shinings.mp4">Groß ansehen</button></div><div class="cap"><h3>Shinings anprobieren und selbst bauen</h3><p>Waffe und Rüstung haben je einen eigenen Platz. Ich klicke mich durch die Liste, und der Char trägt es.</p><a class="more" href="shinings.html">Mehr dazu</a></div></div></div></div>
+</section>
+<section class="split">
+  <div class="stick"><h2>Darauf achte ich beim Bauen.</h2><p>Ein Editor, der mir etwas kaputt macht, nützt mir nichts. Deshalb haben diese vier Sachen Vorrang.</p><a class="more" href="funktionen.html">Alle Funktionen</a></div>
+  <div class="rows"><div><h3>Undo gilt überall</h3><p>Strg+Z nimmt jeden Schritt zurück. Beim Boden, bei Mobs, bei einer Kurve im Effekt, auch beim Anlegen eines Shinings.</p></div><div><h3>Die Vorschau sieht aus wie im Spiel</h3><p>FoxStudio zeichnet mit demselben Code wie der Client. So muss ich nicht für jede Kleinigkeit das Spiel starten.</p></div><div><h3>Meine Client-Dateien bleiben heil</h3><p>Gespeichert wird in einen eigenen Arbeitsordner. Erst wenn ich es will, kommt etwas in den Client, und vorher gibt es eine Sicherung.</p></div><div><h3>Ein Absturz kostet mich höchstens eine Minute</h3><p>Jede Minute legt FoxStudio eine Sicherung an und fragt beim nächsten Start, ob ich dort weitermachen will.</p></div></div>
+</section>
+<section class="full">
+  <div class="wide"><video data-src="assets/clips/see.mp4" poster="assets/clips/see.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Kamerafahrt um den Kristallsee"></video><button class="big" type="button" data-zoom="assets/clips/see.mp4">Groß ansehen</button></div>
+  <div class="under"><h2>Einmal um den Kristallsee.</h2><p>Das ist die Bergbau-Map vom Anfang dieser Seite. In der Galerie kannst du sie dir Stück für Stück ansehen.</p><a class="more" href="galerie.html">Zur Galerie</a></div>
+</section>
+<section class="end"><h2>Schau mir im Discord beim Bauen zu.</h2><p>Wenn dir am World Editor etwas auf die Nerven geht, schreib es mir, vielleicht baue ich es besser.</p><a class="btn main" href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Zum Discord</a></section>
 </main>
-
 <footer>
-  <p data-en="FoxStudio is my own project. I'm not affiliated with Webzen or Ymir. Metin2 is a trademark of its respective owners.">FoxStudio ist mein eigenes Projekt. Mit Webzen oder Ymir habe ich nichts zu tun. Metin2 ist eine Marke der jeweiligen Rechteinhaber.</p>
-  <nav class="flinks"><a href="https://shayhub.com/" target="_blank" rel="noopener">shayhub.com</a><a href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a></nav>
+  <div class="fgrid">
+    <div><a class="logo" href="index.html"><img src="assets/glyph.svg" alt="" width="26" height="26">FoxStudio</a><p>Noch in Entwicklung, deshalb gibt es erstmal keinen Download. Wie es vorangeht, siehst du hier und im Discord.</p></div>
+    <nav aria-label="Fußzeile"><a href="maps.html">Map-Editor</a><a href="skills.html">Chars &amp; Skills</a><a href="shinings.html">Shinings</a><a href="galerie.html">Galerie</a><a href="funktionen.html">Funktionen</a><a href="stand.html">Stand</a><a href="fragen.html">Fragen</a></nav>
+    <div class="fout"><a href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a><a href="https://shayhub.com/" target="_blank" rel="noopener">shayhub.com</a></div>
+  </div>
+  <p class="legal">Metin2 ist eine Marke der jeweiligen Rechteinhaber. FoxStudio steht in keiner Verbindung zu Webzen oder Ymir.</p>
 </footer>
-
-<dialog id="zoom" aria-label="Video"><video controls muted loop playsinline></video><div class="ctl"><button class="btn" type="button" id="zoomClose" data-en="Close">Schließen</button></div></dialog>
-<script src="texte.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<dialog id="zoom" aria-label="Großansicht"><div class="zin"></div><button class="btn" type="button" id="zoomClose">Schließen</button></dialog>
+<script src="app.js?v=0e35dfaf"></script>
 </body>
 </html>

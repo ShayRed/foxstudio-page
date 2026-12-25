@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoxStudio</title>
+<meta name="description" content="FoxStudio is my own editor for Metin2: maps, skills, effects and shinings in one program. With lots of videos and examples to try.">
+<meta name="theme-color" content="#141517">
+<meta property="og:title" content="FoxStudio">
+<meta property="og:description" content="FoxStudio is my own editor for Metin2: maps, skills, effects and shinings in one program. With lots of videos and examples to try.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shayred.github.io/foxstudio-page/en/">
+<meta property="og:image" content="https://shayred.github.io/foxstudio-page/assets/bau/7.webp">
+<link rel="canonical" href="https://shayred.github.io/foxstudio-page/en/">
+<link rel="alternate" hreflang="de" href="https://shayred.github.io/foxstudio-page/">
+<link rel="alternate" hreflang="en" href="https://shayred.github.io/foxstudio-page/en/">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preload" as="font" type="font/woff2" href="../assets/inter-latin-600-normal.woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=0e35dfaf">
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-page="home" data-play="Play" data-pause="Pause">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header>
+  <a class="logo" href="index.html"><img src="../assets/glyph.svg" alt="" width="26" height="26">FoxStudio</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main menu"><a href="maps.html">Map editor</a><a href="skills.html">Chars &amp; skills</a><a href="shinings.html">Shinings</a><a href="gallery.html">Gallery</a><a href="features.html">Features</a><a href="status.html">Status</a><a href="faq.html">FAQ</a></nav>
+    <div class="side"><a class="dc" href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a><span class="lang" aria-label="Language"><a href="../index.html" hreflang="de" lang="de">DE</a><b>EN</b></span></div>
+  </div>
+</header>
+<main id="inhalt">
+<section class="build" id="build" data-video="../assets/bau/hero.mp4">
+  <div class="pics" role="img" aria-label="A mining map is built in seven steps in FoxStudio"><img src="../assets/bau/1.webp" alt="" width="1920" height="1080" fetchpriority=high><img src="../assets/bau/2.webp" alt="" width="1920" height="1080"><img src="../assets/bau/3.webp" alt="" width="1920" height="1080"><img src="../assets/bau/4.webp" alt="" width="1920" height="1080"><img src="../assets/bau/5.webp" alt="" width="1920" height="1080"><img src="../assets/bau/6.webp" alt="" width="1920" height="1080"><img src="../assets/bau/7.webp" alt="" width="1920" height="1080" fetchpriority=high><video muted loop playsinline preload="none"></video><i class="wipe"></i></div>
+  <div class="intro">
+    <h1>My own editor for Metin2.</h1>
+    <p>I use it to build maps, skills, effects and shinings in a single program. FoxStudio is still in development, so there's no download for now. What it can already do, I'll show you here.</p>
+    <div class="acts"><a class="btn main" href="maps.html">See the map editor</a><a class="btn" href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a></div>
+  </div>
+  <div class="track">
+    <div class="names" aria-hidden="true"><span>Empty ground</span><span>Terrain</span><span>Textures</span><span>Water</span><span>Objects</span><span>Light</span><span>Trees and effects</span></div>
+    <input type="range" id="buildRange" min="0" max="6" step="0.01" value="6" aria-label="Building steps of the map">
+  </div>
+</section>
+<section>
+  <div class="two "><h2>Four areas, one window.</h2><p>In the top bar I switch between Studio and World. Whatever I have open stays open. Have a look at the real thing.</p></div>
+  <div class="tabs modes" id="modes" data-tabs><div class="tablist" role="tablist" aria-label="Areas"><button type="button" role="tab" id="modes-t0" aria-controls="modes-p0" aria-selected="true" tabindex="0">World</button><button type="button" role="tab" id="modes-t1" aria-controls="modes-p1" aria-selected="false" tabindex="-1">Skills</button><button type="button" role="tab" id="modes-t2" aria-controls="modes-p2" aria-selected="false" tabindex="-1">Effects</button><button type="button" role="tab" id="modes-t3" aria-controls="modes-p3" aria-selected="false" tabindex="-1">Shinings</button></div><div class="panels"><div role="tabpanel" id="modes-p0" aria-labelledby="modes-t0"><div class="win"><video data-src="../assets/clips/flug.mp4" poster="../assets/clips/flug.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Build whole maps"></video><button class="big" type="button" data-zoom="../assets/clips/flug.mp4">Enlarge</button></div><div class="cap"><h3>Build whole maps</h3><p>I fly freely over the map, shape the ground, paint textures, place buildings and mobs. Whatever I change shows up at once.</p><a class="more" href="maps.html">More about it</a></div></div><div role="tabpanel" id="modes-p1" aria-labelledby="modes-t1" data-off><div class="win"><video data-src="../assets/clips/animation.mp4" poster="../assets/clips/animation.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Move hits, sound and effects"></video><button class="big" type="button" data-zoom="../assets/clips/animation.mp4">Enlarge</button></div><div class="cap"><h3>Move hits, sound and effects</h3><p>Every motion sits on a timeline. If a hit lands too late, I drag it forward.</p><a class="more" href="skills.html">More about it</a></div></div><div role="tabpanel" id="modes-p2" aria-labelledby="modes-t2" data-off><div class="win"><video data-src="../assets/clips/effekt.mp4" poster="../assets/clips/effekt.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Tune fire right on the char"></video><button class="big" type="button" data-zoom="../assets/clips/effekt.mp4">Enlarge</button></div><div class="cap"><h3>Tune fire right on the char</h3><p>The effect is already on the hand while I adjust size, colour and curves.</p><a class="more" href="skills.html">More about it</a></div></div><div role="tabpanel" id="modes-p3" aria-labelledby="modes-t3" data-off><div class="win"><video data-src="../assets/clips/shinings.mp4" poster="../assets/clips/shinings.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Try on shinings and build your own"></video><button class="big" type="button" data-zoom="../assets/clips/shinings.mp4">Enlarge</button></div><div class="cap"><h3>Try on shinings and build your own</h3><p>Weapon and armour each have a slot. I click through the list and the char wears it.</p><a class="more" href="shinings.html">More about it</a></div></div></div></div>
+</section>
+<section class="split">
+  <div class="stick"><h2>What I pay attention to.</h2><p>An editor that breaks my stuff is no use to me. That is why these four things come first.</p><a class="more" href="features.html">All features</a></div>
+  <div class="rows"><div><h3>Undo works everywhere</h3><p>Ctrl+Z takes back every step. On the ground, with mobs, on a curve in an effect, even when I add a shining.</p></div><div><h3>The preview looks like the game</h3><p>FoxStudio draws with the same code as the client. That way I don't have to start the game for every little thing.</p></div><div><h3>My client files stay intact</h3><p>Everything is saved to a work folder of its own. Things only go to the client when I say so, and there is a backup first.</p></div><div><h3>A crash costs me a minute at most</h3><p>FoxStudio makes a backup every minute and asks at the next start whether I want to carry on from there.</p></div></div>
+</section>
+<section class="full">
+  <div class="wide"><video data-src="../assets/clips/see.mp4" poster="../assets/clips/see.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Camera ride around the crystal lake"></video><button class="big" type="button" data-zoom="../assets/clips/see.mp4">Enlarge</button></div>
+  <div class="under"><h2>Once around the crystal lake.</h2><p>This is the mining map from the top of this page. In the gallery you can look at it place by place.</p><a class="more" href="gallery.html">To the gallery</a></div>
+</section>
+<section class="end"><h2>Watch me build on Discord.</h2><p>If something about the World Editor gets on your nerves, tell me, maybe I can do it better.</p><a class="btn main" href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Join the Discord</a></section>
+</main>
+<footer>
+  <div class="fgrid">
+    <div><a class="logo" href="index.html"><img src="../assets/glyph.svg" alt="" width="26" height="26">FoxStudio</a><p>Still in development, so there's no download for now. You can follow the progress here and on Discord.</p></div>
+    <nav aria-label="Footer"><a href="maps.html">Map editor</a><a href="skills.html">Chars &amp; skills</a><a href="shinings.html">Shinings</a><a href="gallery.html">Gallery</a><a href="features.html">Features</a><a href="status.html">Status</a><a href="faq.html">FAQ</a></nav>
+    <div class="fout"><a href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a><a href="https://shayhub.com/" target="_blank" rel="noopener">shayhub.com</a></div>
+  </div>
+  <p class="legal">Metin2 is a trademark of its respective owners. FoxStudio is not affiliated with Webzen or Ymir.</p>
+</footer>
+<dialog id="zoom" aria-label="Large view"><div class="zin"></div><button class="btn" type="button" id="zoomClose">Close</button></dialog>
+<script src="../app.js?v=0e35dfaf"></script>
+</body>
+</html>

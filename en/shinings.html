@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shinings | FoxStudio</title>
+<meta name="description" content="View, combine and build shinings, step by step on video.">
+<meta name="theme-color" content="#141517">
+<meta property="og:title" content="Shinings | FoxStudio">
+<meta property="og:description" content="View, combine and build shinings, step by step on video.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shayred.github.io/foxstudio-page/en/shinings.html">
+<meta property="og:image" content="https://shayred.github.io/foxstudio-page/assets/bau/7.webp">
+<link rel="canonical" href="https://shayred.github.io/foxstudio-page/en/shinings.html">
+<link rel="alternate" hreflang="de" href="https://shayred.github.io/foxstudio-page/shinings.html">
+<link rel="alternate" hreflang="en" href="https://shayred.github.io/foxstudio-page/en/shinings.html">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preload" as="font" type="font/woff2" href="../assets/inter-latin-600-normal.woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=0e35dfaf">
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-page="shinings" data-play="Play" data-pause="Pause">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header>
+  <a class="logo" href="index.html"><img src="../assets/glyph.svg" alt="" width="26" height="26">FoxStudio</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main menu"><a href="maps.html">Map editor</a><a href="skills.html">Chars &amp; skills</a><a href="shinings.html" aria-current=page>Shinings</a><a href="gallery.html">Gallery</a><a href="features.html">Features</a><a href="status.html">Status</a><a href="faq.html">FAQ</a></nav>
+    <div class="side"><a class="dc" href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a><span class="lang" aria-label="Language"><a href="../shinings.html" hreflang="de" lang="de">DE</a><b>EN</b></span></div>
+  </div>
+</header>
+<main id="inhalt">
+<div class="phead"><h1>Try on shinings, rebuild them, make new ones.</h1><div><p>Weapon and armour each have their own slot. That way I see right away what looks good together.</p><nav class="jump" aria-label="On this page"><a href="#anprobe">Try on</a><a href="#kopie">From a template</a><a href="#null">From scratch</a></nav></div></div>
+<section id="anprobe" class="first">
+  <div class="wear" data-wear="../assets/shining/">
+    <div class="layer"><video muted loop playsinline></video><video muted loop playsinline></video></div>
+    <div>
+      <h2>Which one should he wear?</h2>
+      <div class="sw" data-slots><button class="btn" type="button" data-slot="w" aria-pressed="true">Weapon</button><button class="btn" type="button" data-slot="a" aria-pressed="true">Armour</button></div>
+      <div class="sw" data-colors><button class="btn" type="button" data-color="gold" aria-pressed="false"><i style="--c:#E9C52A"></i>Gold</button><button class="btn" type="button" data-color="blau" aria-pressed="true"><i style="--c:#3FA9F5"></i>Blue</button><button class="btn" type="button" data-color="gruen" aria-pressed="false"><i style="--c:#3CC46A"></i>Green</button><button class="btn" type="button" data-color="feuer" aria-pressed="false"><i style="--c:#F08A2C"></i>Fire</button><button class="btn" type="button" data-color="violett" aria-pressed="false"><i style="--c:#C94BE0"></i>Violet</button><button class="btn" type="button" data-color="rot" aria-pressed="false"><i style="--c:#E23B32"></i>Red</button><button class="btn" type="button" data-color="aura" aria-pressed="false"><i style="--c:#DDE6FF"></i>Aura with lightning</button></div>
+      <p data-for="shine">The images come straight from the preview in FoxStudio.</p>
+      <p data-for="aura" data-off>This aura is completely new, with its own textures: 15 elements, from the glow on the body to the small bolts of lightning. It is an armour shining.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="win"><video data-src="../assets/clips/shinings.mp4" poster="../assets/clips/shinings.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Click through the list of shinings"></video><button class="big" type="button" data-zoom="../assets/clips/shinings.mp4">Enlarge</button></div>
+  <p class="after">This is what it looks like in the program. I click through the list and the char changes at once. For weapons I see the files for sword, two-handed, bow, fan and dagger.</p>
+</section>
+<section id="kopie">
+  <div class="two "><h2>A shining of my own in under 40 seconds.</h2><p>Recorded live and uncut. A blue flame turns into one that glows pink at the hilt and blue at the tip. Click a step to jump there.</p></div>
+  <div class="steps" id="make" data-steps><ol><li><button type="button" data-at="0"><b>1. Pick a template</b><span>I take a shining from the list that comes close to my idea.</span></button></li><li><button type="button" data-at="4.6"><b>2. Click “Neu aus Auswahl”</b><span>Means “new from selection”. FoxStudio copies all files for me and finds a free number. The original stays as it is.</span></button></li><li><button type="button" data-at="7.8"><b>3. Open the effect</b><span>On the left I see the particles the flame is made of.</span></button></li><li><button type="button" data-at="10.8"><b>4. Change colour over time</b><span>I drag red up at the start and down to zero at the end. The flame changes right away.</span></button></li><li><button type="button" data-at="29.3"><b>5. Save</b><span>The effects and shiningdata.py go to my work folder.</span></button></li><li><button type="button" data-at="31.8"><b>6. Look at it from all sides</b><span>My shining is in the list now and the char is already wearing it.</span></button></li></ol><div class="win"><video data-src="../assets/clips/eigenes.mp4" poster="../assets/clips/eigenes.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Build a shining from a template"></video><button class="big" type="button" data-zoom="../assets/clips/eigenes.mp4">Enlarge</button></div></div>
+  <p class="after">In the video only the one-handed sword gets the new colour. Two-handed, bow, fan and dagger have their own files, I edit those the same way. For the game I then need an item with the number of the shining, 33 in this case.</p>
+</section>
+<section id="null">
+  <div class="two "><h2>And now one from scratch.</h2><p>No template. I start with an empty effect and four textures, and at the end the warrior stands on a fox seal with blue flames. The build runs at double speed, it really took a bit over two minutes.</p></div>
+  <figure class="tex"><img src="../assets/shining/texturen.webp" width="1600" height="400" loading="lazy" alt="Fox seal, two flames and a spark"><figcaption>That's all it takes: a seal, two flames and a spark. The four PNG files sit ready next to the effect.</figcaption></figure>
+  <div class="steps" id="zero" data-steps><ol><li><button type="button" data-at="0"><b>1. Create an empty effect</b><span>File &gt; New effect, type a name, done. I attach it to the body of the char.</span></button></li><li><button type="button" data-at="7.5"><b>2. Put the seal on the ground</b><span>I enter the texture, lay it flat, make it big and let it turn slowly.</span></button></li><li><button type="button" data-at="24.2"><b>3. Flames in a circle</b><span>For this I add new particles that only start at the edge. With a curve I fade them in and out.</span></button></li><li><button type="button" data-at="46.9"><b>4. Add a second flame</b><span>I duplicate the first one, pick another texture and slow it down a bit. The fire looks thicker right away.</span></button></li><li><button type="button" data-at="54.4"><b>5. Sparks</b><span>Duplicate again. This time I make them tiny and send them up.</span></button></li><li><button type="button" data-at="65.7"><b>6. Add it as a shining</b><span>I click “Neu aus offenem Effekt” (new from open effect) and save. FoxStudio finds the number for me.</span></button></li><li><button type="button" data-at="68.5"><b>7. Once around</b><span>At the end I turn the camera, now at normal speed.</span></button></li></ol><div class="win"><video data-src="../assets/clips/vonnull.mp4" poster="../assets/clips/vonnull.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Build a shining from scratch"></video><button class="big" type="button" data-zoom="../assets/clips/vonnull.mp4">Enlarge</button></div></div>
+  <p class="after">The shining sits on the body and not on a certain armour, so the char can wear whatever he likes. If I wanted it in red, I'd just swap the textures and keep the rest.</p>
+</section>
+<section class="end"><h2>Which shining are you missing?</h2><p>Send me your idea on Discord.</p><a class="btn main" href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Join the Discord</a></section>
+</main>
+<footer>
+  <div class="fgrid">
+    <div><a class="logo" href="index.html"><img src="../assets/glyph.svg" alt="" width="26" height="26">FoxStudio</a><p>Still in development, so there's no download for now. You can follow the progress here and on Discord.</p></div>
+    <nav aria-label="Footer"><a href="maps.html">Map editor</a><a href="skills.html">Chars &amp; skills</a><a href="shinings.html" aria-current=page>Shinings</a><a href="gallery.html">Gallery</a><a href="features.html">Features</a><a href="status.html">Status</a><a href="faq.html">FAQ</a></nav>
+    <div class="fout"><a href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a><a href="https://shayhub.com/" target="_blank" rel="noopener">shayhub.com</a></div>
+  </div>
+  <p class="legal">Metin2 is a trademark of its respective owners. FoxStudio is not affiliated with Webzen or Ymir.</p>
+</footer>
+<dialog id="zoom" aria-label="Large view"><div class="zin"></div><button class="btn" type="button" id="zoomClose">Close</button></dialog>
+<script src="../app.js?v=0e35dfaf"></script>
+</body>
+</html>
