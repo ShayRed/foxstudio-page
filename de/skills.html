@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chars &amp; Skills | FoxStudio</title>
+<meta name="description" content="Bewegungen, Hits und Effekte von Metin2-Chars auf einer Zeitleiste bearbeiten.">
+<meta name="theme-color" content="#141517">
+<meta property="og:title" content="Chars &amp; Skills | FoxStudio">
+<meta property="og:description" content="Bewegungen, Hits und Effekte von Metin2-Chars auf einer Zeitleiste bearbeiten.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shayred.github.io/foxstudio-page/de/skills.html">
+<meta property="og:image" content="https://shayred.github.io/foxstudio-page/assets/bau/7.webp">
+<link rel="canonical" href="https://shayred.github.io/foxstudio-page/de/skills.html">
+<link rel="alternate" hreflang="de" href="https://shayred.github.io/foxstudio-page/de/skills.html">
+<link rel="alternate" hreflang="en" href="https://shayred.github.io/foxstudio-page/skills.html">
+<link rel="alternate" hreflang="x-default" href="https://shayred.github.io/foxstudio-page/skills.html">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preload" as="font" type="font/woff2" href="../assets/inter-latin-600-normal.woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=0e35dfaf">
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-page="skills" data-play="Abspielen" data-pause="Anhalten">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="logo" href="index.html"><img src="../assets/glyph.svg" alt="" width="26" height="26">FoxStudio</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Hauptmenü"><a href="maps.html">Map-Editor</a><a href="skills.html" aria-current=page>Chars &amp; Skills</a><a href="shinings.html">Shinings</a><a href="galerie.html">Galerie</a><a href="funktionen.html">Funktionen</a><a href="stand.html">Stand</a><a href="fragen.html">Fragen</a></nav>
+    <div class="side"><a class="dc" href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a><span class="lang" aria-label="Sprache"><a href="../skills.html" hreflang="en" lang="en">EN</a><b>DE</b></span></div>
+  </div>
+</header>
+<main id="inhalt">
+<div class="phead"><h1>Chars, Skills und Effekte in einer Vorschau.</h1><div><p>Hier passe ich an, wann ein Hit kommt, wo das Feuer sitzt und wie sich der Char dazu bewegt.</p><nav class="jump" aria-label="Auf dieser Seite"><a href="#zeitleiste">Zeitleiste</a><a href="#effekte">Effekte</a><a href="#chars">Chars</a></nav></div></div>
+<section id="zeitleiste" class="first">
+  <div class="stage" data-skill="../assets/skill/">
+    <canvas width="980" height="560" role="img" aria-label="Krieger führt einen Schwert-Skill aus"></canvas>
+    <div class="tl" role="slider" tabindex="0" aria-label="Zeitleiste" aria-valuemin="0" aria-valuemax="1.4" aria-valuenow="0">
+      <span>Bewegung</span><div class="lane"><i class="mov" style="left:0;right:0">geompung_4</i></div>
+      <span>Effekt</span><div class="lane"><i style="left:2.4%;width:64%">geompung_4_sword</i></div>
+      <span>Geschoss</span><div class="lane"><i style="left:49.1%;width:26%">Geschoss</i></div>
+      <div class="pin"><b></b></div>
+    </div>
+    <div class="ctl"><button class="btn" type="button">Abspielen</button><output class="mono">0.000 / 1.400 s</output></div>
+  </div>
+  <div class="two below"><h2>Zieh den Skill durch, Bild für Bild.</h2><p>Fass die Zeitleiste oben an. Genau so arbeite ich im Editor: Effekte, Geschosse, Hits und Ton liegen als Blöcke da, und ich schiebe sie dorthin, wo sie hingehören.</p></div>
+  <div class="win"><video data-src="../assets/clips/animation.mp4" poster="../assets/clips/animation.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Ereignis auf der Zeitleiste verschieben"></video><button class="big" type="button" data-zoom="../assets/clips/animation.mp4">Groß ansehen</button></div>
+  <p class="after">Hier verschiebe ich ein Ereignis in FoxStudio. Tempo, Schleife und Einzelbilder habe ich oben in der Leiste.</p>
+</section>
+<section id="effekte" class="split">
+  <div class="stick"><h2>Effekte baue ich direkt am Char.</h2><p>Ich drehe an einem Wert, und das Feuer in der Hand reagiert, während der Char weiterläuft.</p></div>
+  <div class="rows"><div class="win"><video data-src="../assets/clips/effekt.mp4" poster="../assets/clips/effekt.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Effekt am Char einstellen"></video><button class="big" type="button" data-zoom="../assets/clips/effekt.mp4">Groß ansehen</button></div><div><h3>Neu anfangen</h3><p>Leeren Effekt anlegen und Partikel, Meshes oder Licht dazunehmen. Oder einen vorhandenen öffnen und umbauen.</p></div><div><h3>Kurven ziehen</h3><p>Größe, Farbe und Tempo ändern sich über die Zeit. Ein Doppelklick setzt einen Punkt, den Rest ziehe ich mit der Maus.</p></div><div><h3>An den Knochen hängen</h3><p>Knochen anklicken, fertig. Der Effekt läuft dann bei jeder Bewegung mit.</p></div><div><h3>Geschosse testen</h3><p>Pfeile und Skill-Geschosse fliegen in der Vorschau auf ein Ziel vor dem Char.</p></div></div>
+</section>
+<section id="chars">
+  <div class="turn" data-turn="../assets/dreh/">
+    <div class="doll" role="slider" tabindex="0" aria-label="Char drehen" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" style="background-image:url(../assets/dreh/warrior_m.webp)"></div>
+    <div><h2>Alle neun Chars. Greif einen und dreh ihn.</h2><p>Rüstung, Frisur und Waffe stelle ich direkt neben der Vorschau ein. Mobs öffne ich genauso.</p><div class="names"><button type="button" data-char="warrior_m" aria-pressed="true">Krieger</button><button type="button" data-char="warrior_w" aria-pressed="false">Kriegerin</button><button type="button" data-char="assassin_m" aria-pressed="false">Ninja, m</button><button type="button" data-char="assassin_w" aria-pressed="false">Ninja, w</button><button type="button" data-char="sura_m" aria-pressed="false">Sura, m</button><button type="button" data-char="sura_w" aria-pressed="false">Sura, w</button><button type="button" data-char="shaman_m" aria-pressed="false">Schamane</button><button type="button" data-char="shaman_w" aria-pressed="false">Schamanin</button><button type="button" data-char="wolfman_m" aria-pressed="false">Lykaner</button></div></div>
+  </div>
+</section>
+<section class="end"><h2>Und jetzt die Shinings.</h2><p>Die haben eine eigene Seite, weil es dazu viel zu sehen gibt.</p><a class="btn main" href="shinings.html">Shinings ansehen</a></section>
+</main>
+<footer>
+  <div class="fgrid">
+    <div><a class="logo" href="index.html"><img src="../assets/glyph.svg" alt="" width="26" height="26">FoxStudio</a><p>Noch in Entwicklung, deshalb gibt es erstmal keinen Download. Wie es vorangeht, siehst du hier und im Discord.</p></div>
+    <nav aria-label="Fußzeile"><a href="maps.html">Map-Editor</a><a href="skills.html" aria-current=page>Chars &amp; Skills</a><a href="shinings.html">Shinings</a><a href="galerie.html">Galerie</a><a href="funktionen.html">Funktionen</a><a href="stand.html">Stand</a><a href="fragen.html">Fragen</a></nav>
+    <div class="fout"><a href="https://discord.com/invite/7aum2ZfmU3" target="_blank" rel="noopener">Discord</a><a href="https://shayhub.com/" target="_blank" rel="noopener">shayhub.com</a></div>
+  </div>
+  <p class="legal">Metin2 ist eine Marke der jeweiligen Rechteinhaber. FoxStudio steht in keiner Verbindung zu Webzen oder Ymir.</p>
+</footer>
+<dialog id="zoom" aria-label="Großansicht"><div class="zin"></div><button class="btn" type="button" id="zoomClose">Schließen</button></dialog>
+<script src="../app.js?v=0e35dfaf"></script>
+</body>
+</html>
